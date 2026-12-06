@@ -1,0 +1,3 @@
+[{"capability":"code","source":"github spicy2762/remix-of-nasution-boy-5","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"database/auth","source":"none detected","outcome":"n/a","status":"verified","next_action":"none"},
+{"capability":"ai-gateway reel suggestions","source":"@lovable.dev/ai-gateway","outcome":"preserve","status":"migrated","next_action":"none"}]

@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Homepage heading entrance animations use one scoped IntersectionObserver with reduced-motion support; content remains visible without JavaScript for accessibility and SSR.
+- Homepage Reel metadata lives in `src/data/review-reels.ts`; keep review URLs deduplicated and covers committed as local WebP files so self-hosted deployments do not depend on Lovable's CDN.
+- Vercel builds select Nitro's `vercel` preset through Vercel's `VERCEL` environment variable; keep the default Lovable build target unchanged outside Vercel.
+- Photo gallery metadata lives in `src/data/gallery-photos.ts` and holds only photos that feature the creator himself (no place or food shots); keep posts deduplicated by shortcode and album photos as local responsive WebP files for portable hosting.
+- Gallery frames take each photo's own aspect ratio in a column (masonry) layout instead of one fixed frame shape, so photos are neither cropped nor letterboxed.
+- Homepage hero is a local, muted, looping MP4 (`src/assets/local/hero-mie-tumpah.mp4`) with a WebP poster; it pauses under reduced motion and stays bundled for portable hosting.
+- The review list (`src/components/review-browser.tsx`, on `/review`) renders reels in batches (`REEL_BATCH`) that grow as the page is scrolled, and the hero video pauses off-screen; rendering all reels at once made the page ~10x heavier.
+- "Yang saya review" categories are one auto-sliding row (`src/components/review-category-marquee.tsx`) with transparent-background illustrations, no pause button (owner asked to remove it), so it is a script-driven native scroller: any touch, drag, wheel, hover or focus parks it and it resumes after a short quiet delay; no autoplay under reduced motion.
+- Years of experience shown on the site are computed from the start year in `src/lib/experience.ts`, never typed into copy, so the figure stays current.
+- The site is split into app-like pages (`/`, `/review`, `/galeri`, `/kerja-sama`, `/kurasi`) that all render inside `SiteShell` (`src/components/site-shell.tsx`): it owns the header, footer, reveal observer and the phone/tablet bottom tab bar. The home page only previews content; full lists live on their own page.

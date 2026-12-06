@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GaleriRouteImport } from './routes/galeri'
+import { Route as Invoice3secondRouteImport } from './routes/invoice-3second'
+import { Route as KerjaSamaRouteImport } from './routes/kerja-sama'
+import { Route as KurasiRouteImport } from './routes/kurasi'
+import { Route as ReviewRouteImport } from './routes/review'
+import { Route as StorylineCallumRouteImport } from './routes/storyline-callum'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GaleriRoute = GaleriRouteImport.update({
+  id: '/galeri',
+  path: '/galeri',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Invoice3secondRoute = Invoice3secondRouteImport.update({
+  id: '/invoice-3second',
+  path: '/invoice-3second',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KerjaSamaRoute = KerjaSamaRouteImport.update({
+  id: '/kerja-sama',
+  path: '/kerja-sama',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KurasiRoute = KurasiRouteImport.update({
+  id: '/kurasi',
+  path: '/kurasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StorylineCallumRoute = StorylineCallumRouteImport.update({
+  id: '/storyline-callum',
+  path: '/storyline-callum',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/galeri': typeof GaleriRoute
+  '/invoice-3second': typeof Invoice3secondRoute
+  '/kerja-sama': typeof KerjaSamaRoute
+  '/kurasi': typeof KurasiRoute
+  '/review': typeof ReviewRoute
+  '/storyline-callum': typeof StorylineCallumRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/galeri': typeof GaleriRoute
+  '/invoice-3second': typeof Invoice3secondRoute
+  '/kerja-sama': typeof KerjaSamaRoute
+  '/kurasi': typeof KurasiRoute
+  '/review': typeof ReviewRoute
+  '/storyline-callum': typeof StorylineCallumRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/galeri': typeof GaleriRoute
+  '/invoice-3second': typeof Invoice3secondRoute
+  '/kerja-sama': typeof KerjaSamaRoute
+  '/kurasi': typeof KurasiRoute
+  '/review': typeof ReviewRoute
+  '/storyline-callum': typeof StorylineCallumRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/galeri'
+    | '/invoice-3second'
+    | '/kerja-sama'
+    | '/kurasi'
+    | '/review'
+    | '/storyline-callum'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/galeri'
+    | '/invoice-3second'
+    | '/kerja-sama'
+    | '/kurasi'
+    | '/review'
+    | '/storyline-callum'
+  id:
+    | '__root__'
+    | '/'
+    | '/galeri'
+    | '/invoice-3second'
+    | '/kerja-sama'
+    | '/kurasi'
+    | '/review'
+    | '/storyline-callum'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GaleriRoute: typeof GaleriRoute
+  Invoice3secondRoute: typeof Invoice3secondRoute
+  KerjaSamaRoute: typeof KerjaSamaRoute
+  KurasiRoute: typeof KurasiRoute
+  ReviewRoute: typeof ReviewRoute
+  StorylineCallumRoute: typeof StorylineCallumRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/galeri': {
+      id: '/galeri'
+      path: '/galeri'
+      fullPath: '/galeri'
+      preLoaderRoute: typeof GaleriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invoice-3second': {
+      id: '/invoice-3second'
+      path: '/invoice-3second'
+      fullPath: '/invoice-3second'
+      preLoaderRoute: typeof Invoice3secondRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kerja-sama': {
+      id: '/kerja-sama'
+      path: '/kerja-sama'
+      fullPath: '/kerja-sama'
+      preLoaderRoute: typeof KerjaSamaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kurasi': {
+      id: '/kurasi'
+      path: '/kurasi'
+      fullPath: '/kurasi'
+      preLoaderRoute: typeof KurasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/storyline-callum': {
+      id: '/storyline-callum'
+      path: '/storyline-callum'
+      fullPath: '/storyline-callum'
+      preLoaderRoute: typeof StorylineCallumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GaleriRoute: GaleriRoute,
+  Invoice3secondRoute: Invoice3secondRoute,
+  KerjaSamaRoute: KerjaSamaRoute,
+  KurasiRoute: KurasiRoute,
+  ReviewRoute: ReviewRoute,
+  StorylineCallumRoute: StorylineCallumRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
