@@ -663,6 +663,65 @@
   }
 }
 
+/* "Tentang saya": icon tiles.
+   Hover is limited to real pointers, so a tap never leaves a tile stuck mid-motion. */
+.creator-expertise-icon {
+  position: relative;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.creator-expertise-icon::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 1.25rem;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in oklab, var(--bronze) 45%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 340ms ease;
+  pointer-events: none;
+}
+
+.creator-expertise-glyph {
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .creator-expertise-item:hover .creator-expertise-icon {
+    transform: translate3d(0, -3px, 0) rotate(-6deg) scale(1.08);
+  }
+
+  .creator-expertise-item:hover .creator-expertise-icon::before {
+    opacity: 1;
+  }
+
+  /* The tile tilts; the symbol inside counter-rotates so it stays readable. */
+  .creator-expertise-item:hover .creator-expertise-glyph {
+    transform: rotate(6deg) scale(1.08);
+  }
+}
+
+/* Touch and click: a short press instead of a hover state that would stick. */
+.creator-expertise-item:active .creator-expertise-icon {
+  transform: translate3d(0, 1px, 0) scale(0.95);
+  transition-duration: 110ms;
+}
+
+.creator-expertise-item:active .creator-expertise-glyph {
+  transform: scale(0.94);
+  transition-duration: 110ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-expertise-icon,
+  .creator-expertise-glyph {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .creator-hero-enter {
     animation: creator-hero-enter 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -735,6 +794,44 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Banner wordmark: a warm bronze sheen travels across the letters.
+   The gradient tiles, so the sweep loops without a visible jump. */
+.creator-wordmark {
+  background-image: linear-gradient(
+    100deg,
+    var(--ink-foreground) 0%,
+    var(--ink-foreground) 16%,
+    color-mix(in oklab, var(--bronze) 40%, var(--ink-foreground)) 22%,
+    var(--bronze) 26%,
+    color-mix(in oklab, var(--bronze) 55%, var(--ink-foreground)) 31%,
+    var(--ink-foreground) 38%,
+    var(--ink-foreground) 62%,
+    color-mix(in oklab, var(--bronze) 22%, var(--ink-foreground)) 68%,
+    var(--ink-foreground) 74%,
+    var(--ink-foreground) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .creator-wordmark {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .creator-wordmark {
+    animation: creator-wordmark-sheen 7s linear infinite;
+  }
+}
+
+@keyframes creator-wordmark-sheen {
+  from { background-position: 0 0; }
+  to { background-position: 200% 0; }
+}
+
 /* "Yang saya review": one auto-sliding row of categories */
 .creator-marquee {
   overflow-x: auto;
@@ -761,20 +858,61 @@
   padding-inline: 1.5rem 0.5rem;
 }
 
-/* App-like shell: fixed bottom tab bar on phones and tablets */
-.creator-app { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
-.creator-tab-bar { padding-bottom: env(safe-area-inset-bottom); }
-.creator-tab { position: relative; transition: color 160ms ease; }
-.creator-tab-active::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1.75rem;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--primary);
-  transform: translateX(-50%);
+/* App-like shell: a floating tab bar on phones and tablets. */
+.creator-app { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+.creator-tab-bar { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+
+.creator-tab-strip {
+  border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+  box-shadow:
+    0 18px 40px -18px color-mix(in oklab, var(--ink) 45%, transparent),
+    0 3px 10px -6px color-mix(in oklab, var(--ink) 30%, transparent);
+}
+
+.creator-tab {
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.creator-tab-icon {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.creator-tab-idle { color: var(--muted-foreground); }
+
+.creator-tab-active {
+  color: var(--primary-foreground);
+  background: linear-gradient(155deg, var(--primary), color-mix(in oklab, var(--primary) 62%, var(--bronze)));
+  box-shadow: 0 10px 20px -12px color-mix(in oklab, var(--primary) 75%, transparent);
+}
+
+.creator-tab-active .creator-tab-icon { transform: scale(1.08); }
+
+/* Touch comfort: a short press, and no hover state that could stick after a tap. */
+.creator-tab:active { transform: scale(0.94); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .creator-tab-idle:hover {
+    color: var(--foreground);
+    background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-tab,
+  .creator-tab-icon {
+    transition: none;
+  }
+
+  .creator-tab:active {
+    transform: none;
+  }
 }
 .creator-shortcut { transition: border-color 160ms ease, transform 160ms ease; }
 .creator-shortcut:hover { border-color: var(--primary); }

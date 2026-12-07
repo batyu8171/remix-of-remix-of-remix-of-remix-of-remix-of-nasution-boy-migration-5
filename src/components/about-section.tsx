@@ -84,13 +84,13 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
               <li
                 key={item.title}
                 style={{ "--creator-delay": `${i * 80}ms` } as CSSProperties}
-                className="creator-reveal group flex items-start gap-4 py-4 last:pb-0"
+                className="creator-reveal creator-expertise-item flex items-start gap-4 py-4 last:pb-0"
               >
                 <span
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-bronze to-bronze/60 text-ink shadow-lg shadow-bronze/20 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none"
+                  className="creator-expertise-icon grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-bronze to-bronze/60 text-ink shadow-lg shadow-bronze/20"
                   aria-hidden="true"
                 >
-                  <item.icon className="h-5 w-5" strokeWidth={2.25} />
+                  <item.icon className="creator-expertise-glyph h-5 w-5" strokeWidth={2.25} />
                 </span>
                 <div>
                   <h3 className="font-sans text-sm font-semibold sm:text-base">{item.title}</h3>

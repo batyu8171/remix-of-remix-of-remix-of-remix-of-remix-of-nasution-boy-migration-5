@@ -69,19 +69,19 @@ function BottomTabBar() {
   return (
     <nav
       aria-label="Menu utama"
-      className="creator-tab-bar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur md:hidden"
+      className="creator-tab-bar fixed inset-x-0 bottom-0 z-40 px-3 pb-3 md:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4">
+      <ul className="creator-tab-strip mx-auto grid max-w-md grid-cols-4 gap-1 rounded-4xl p-1.5">
         {TABS.map((tab) => (
           <li key={tab.to}>
             <Link
               to={tab.to}
               activeOptions={{ exact: tab.exact }}
-              activeProps={{ className: "creator-tab-active text-primary" }}
-              inactiveProps={{ className: "text-muted-foreground" }}
-              className="creator-tab flex flex-col items-center gap-1 px-1 pb-2 pt-2.5 text-[11px] font-medium leading-none"
+              activeProps={{ className: "creator-tab-active" }}
+              inactiveProps={{ className: "creator-tab-idle" }}
+              className="creator-tab flex flex-col items-center gap-1 rounded-3xl px-1 pb-1.5 pt-2 text-[11px] font-medium leading-none"
             >
-              <tab.icon className="h-5 w-5" aria-hidden="true" />
+              <tab.icon className="creator-tab-icon h-5 w-5" aria-hidden="true" />
               {tab.label}
             </Link>
           </li>

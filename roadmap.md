@@ -59,3 +59,5 @@
 - [x] Mention the 150+ team members who can help businesses in the Tentang section
 - [x] Split the homepage into app-like pages (Beranda, Review, Galeri, Kerja sama, Kurasi) with a mobile bottom tab bar
 - [x] Pindah halaman selalu mulai dari atas
+- [x] Perbagus menu tombol di bawah layar HP biar bagus dan menarik
+- [x] Tulisan "Nasution Boy" di banner utama diberi animasi warna yang keren
