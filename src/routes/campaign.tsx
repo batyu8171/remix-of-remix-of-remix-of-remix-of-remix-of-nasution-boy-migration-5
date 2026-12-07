@@ -1,0 +1,155 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Clock, Gift, Link2, MessageCircle, PlayCircle } from "lucide-react";
+import type { CSSProperties } from "react";
+
+import { CAMPAIGN } from "@/components/campaign-banner";
+import { LinkBioMock } from "@/components/link-bio-mock";
+import { SiteShell } from "@/components/site-shell";
+import { Button } from "@/components/ui/button";
+
+const TITLE = "Campaign Review bareng Tion — Nasution Boy";
+const DESCRIPTION =
+  "Ikut campaign Review bareng Tion: usahamu direview dan dapat bonus link bio keren. Lihat contoh link bio-nya di sini.";
+
+export const Route = createFileRoute("/campaign")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: CampaignPage,
+});
+
+const LINK_BIO_FEATURES = [
+  {
+    icon: Link2,
+    title: "Satu tautan untuk semuanya",
+    description: "Menu, lokasi, dan media sosial usahamu terkumpul di satu halaman rapi.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Pelanggan langsung pesan",
+    description: "Tombol WhatsApp di paling atas, jadi yang tertarik tinggal ketuk.",
+  },
+  {
+    icon: Clock,
+    title: "Info penting terlihat jelas",
+    description: "Jam buka dan petunjuk arah tampil tanpa perlu ditanya lagi.",
+  },
+  {
+    icon: PlayCircle,
+    title: "Video review ikut tampil",
+    description: "Hasil review bareng Tion terpasang, jadi pengunjung langsung percaya.",
+  },
+];
+
+const JOIN_STEPS = [
+  { title: "Daftar", description: "Isi formulir kerja sama, lalu kirim lewat DM Instagram." },
+  { title: "Review", description: "Tion datang, mencoba, dan menceritakan usahamu dalam video." },
+  { title: "Terima bonus", description: "Link bio usahamu dibuatkan dan siap dipasang di profil." },
+];
+
+function CampaignPage() {
+  return (
+    <SiteShell>
+      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground" aria-labelledby="campaign-page-title">
+        <div
+          className="pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full bg-bronze/30 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-96 w-96 rounded-full bg-primary/40 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12 lg:px-8 lg:py-16">
+          <div className="min-w-0">
+            <p className="inline-flex items-center gap-2 rounded-full bg-bronze-soft px-3 py-1 text-xs font-bold uppercase text-ink">
+              <Gift className="h-3.5 w-3.5" aria-hidden="true" /> Campaign
+            </p>
+            <h1 id="campaign-page-title" className="creator-section-heading mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
+              {CAMPAIGN.name},
+              <br />
+              <span className="italic text-bronze-soft">{CAMPAIGN.bonus}.</span>
+            </h1>
+            <p className="mt-4 max-w-md text-sm leading-7 opacity-80 sm:text-base">
+              Usahamu saya datangi, saya coba, lalu saya ceritakan dalam video. Sebagai bonus, kamu dapat link bio
+              seperti contoh ini untuk dipasang di profil Instagram dan TikTok usahamu.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
+                <Link to="/kerja-sama" hash="formulir">
+                  Daftar campaign <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          <figure className="creator-reveal mx-auto w-full max-w-[17rem] md:mx-0">
+            <LinkBioMock />
+            <figcaption className="mt-4 text-center text-xs opacity-70">
+              Contoh link bio. Nama usaha hanya ilustrasi.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 py-10 lg:px-8 lg:py-14" aria-labelledby="linkbio-title">
+        <p className="text-xs font-semibold uppercase text-primary">Bonus link bio</p>
+        <h2 id="linkbio-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
+          Bukan sekadar daftar tautan, <span className="italic text-primary">tapi etalase usahamu.</span>
+        </h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+          {LINK_BIO_FEATURES.map((item, i) => (
+            <li
+              key={item.title}
+              style={{ "--creator-delay": `${i * 80}ms` } as CSSProperties}
+              className="creator-reveal rounded-2xl border border-border bg-card p-5"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-secondary text-primary" aria-hidden="true">
+                <item.icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-sans text-base font-semibold">{item.title}</h3>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bg-secondary/60" aria-labelledby="join-title">
+        <div className="mx-auto max-w-6xl px-6 py-10 lg:px-8 lg:py-14">
+          <p className="text-xs font-semibold uppercase text-primary">Cara ikut</p>
+          <h2 id="join-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
+            Tiga langkah, <span className="italic text-primary">langsung jalan.</span>
+          </h2>
+          <ol className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
+            {JOIN_STEPS.map((step, i) => (
+              <li
+                key={step.title}
+                style={{ "--creator-delay": `${i * 80}ms` } as CSSProperties}
+                className="creator-reveal flex items-start gap-4 rounded-2xl bg-card p-5"
+              >
+                <span className="font-display text-4xl leading-none text-primary" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-sans text-base font-semibold">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Button asChild size="lg" className="mt-6 w-full sm:w-auto">
+            <Link to="/kerja-sama" hash="formulir">
+              Daftar campaign <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </SiteShell>
+  );
+}

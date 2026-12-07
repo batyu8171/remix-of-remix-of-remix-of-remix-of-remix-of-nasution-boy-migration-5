@@ -65,3 +65,6 @@
 - [x] Rapikan dan presisikan seluruh halaman pada tablet serta semua ukuran layar
 - [x] Tanam semua konten (gambar, video, teks) di dalam web agar tidak hilang saat diremix
 - [x] Tata ulang "Tentang saya" di tablet (foto + teks sejajar, kartu angka penuh di bawah)
+- [x] Campaign "Review bareng Tion": bonus link bio keren untuk usaha (Beranda + Kerja sama)
+- [x] Percantik bagian campaign agar menarik bagi pemilik usaha
+- [x] Halaman baru campaign: tombol "Ikut campaign" membuka halaman dengan contoh link bio keren (seperti Linktree)

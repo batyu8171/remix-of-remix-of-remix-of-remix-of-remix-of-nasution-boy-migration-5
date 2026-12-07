@@ -1,3 +1,4 @@
+import { CampaignBanner } from "@/components/campaign-banner";
 import { useState, type CSSProperties } from "react";
 import { Check, MapPin } from "lucide-react";
 
@@ -109,6 +110,8 @@ export function CollabSections() {
           </div>
         </section>
 
+        <CampaignBanner className="bg-secondary/60 pt-10 lg:pt-12" />
+
         <section className="bg-secondary/60" aria-labelledby="benefit-title">
           <div className="mx-auto max-w-6xl px-6 py-10 lg:px-8 lg:py-12">
             <p className="text-xs font-semibold uppercase text-primary">Keunggulan kerja sama</p>
@@ -163,7 +166,7 @@ export function CollabSections() {
           </div>
         </section>
 
-        <section className="bg-ink text-ink-foreground" aria-labelledby="collab-form-title">
+        <section id="formulir" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="collab-form-title">
           <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
             <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
               <div className="creator-reveal">

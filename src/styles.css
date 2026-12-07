@@ -55,6 +55,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-bronze: var(--bronze);
+  --color-bronze-soft: var(--bronze-soft);
   --color-bronze-foreground: var(--bronze-foreground);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
@@ -98,6 +99,8 @@
   --accent: oklch(60% 0.065 70);
   --accent-foreground: oklch(98.5% 0.004 80);
   --bronze: oklch(52% 0.065 70);
+  /* Lighter bronze for small text on the dark ink surface, where --bronze is too dim. */
+  --bronze-soft: oklch(78% 0.075 68);
   --bronze-foreground: oklch(98.5% 0.004 80);
   --ink: oklch(20% 0.004 70);
   --ink-foreground: oklch(94% 0.01 80);
@@ -141,6 +144,8 @@
   --accent: oklch(0.279 0.041 260.031);
   --accent-foreground: oklch(0.984 0.003 247.858);
   --bronze: oklch(52% 0.065 70);
+  /* Lighter bronze for small text on the dark ink surface, where --bronze is too dim. */
+  --bronze-soft: oklch(78% 0.075 68);
   --bronze-foreground: oklch(98.5% 0.004 80);
   --ink: oklch(20% 0.004 70);
   --ink-foreground: oklch(94% 0.01 80);
@@ -219,6 +224,7 @@
   --ink: oklch(16% 0.008 55);
   --ink-foreground: oklch(95% 0.014 75);
   --bronze: oklch(74% 0.075 68);
+  --bronze-soft: oklch(78% 0.075 68);
   --bronze-foreground: oklch(17% 0.01 55);
   --creator-overlay:
     linear-gradient(90deg, oklch(13% 0.008 55 / 0.83), oklch(13% 0.008 55 / 0.35)),

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CampaignRouteImport } from './routes/campaign'
 import { Route as GaleriRouteImport } from './routes/galeri'
 import { Route as Invoice3secondRouteImport } from './routes/invoice-3second'
 import { Route as KerjaSamaRouteImport } from './routes/kerja-sama'
@@ -20,6 +21,11 @@ import { Route as StorylineCallumRouteImport } from './routes/storyline-callum'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampaignRoute = CampaignRouteImport.update({
+  id: '/campaign',
+  path: '/campaign',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GaleriRoute = GaleriRouteImport.update({
@@ -55,6 +61,7 @@ const StorylineCallumRoute = StorylineCallumRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/campaign': typeof CampaignRoute
   '/galeri': typeof GaleriRoute
   '/invoice-3second': typeof Invoice3secondRoute
   '/kerja-sama': typeof KerjaSamaRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/campaign': typeof CampaignRoute
   '/galeri': typeof GaleriRoute
   '/invoice-3second': typeof Invoice3secondRoute
   '/kerja-sama': typeof KerjaSamaRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/campaign': typeof CampaignRoute
   '/galeri': typeof GaleriRoute
   '/invoice-3second': typeof Invoice3secondRoute
   '/kerja-sama': typeof KerjaSamaRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/campaign'
     | '/galeri'
     | '/invoice-3second'
     | '/kerja-sama'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/campaign'
     | '/galeri'
     | '/invoice-3second'
     | '/kerja-sama'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/campaign'
     | '/galeri'
     | '/invoice-3second'
     | '/kerja-sama'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CampaignRoute: typeof CampaignRoute
   GaleriRoute: typeof GaleriRoute
   Invoice3secondRoute: typeof Invoice3secondRoute
   KerjaSamaRoute: typeof KerjaSamaRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campaign': {
+      id: '/campaign'
+      path: '/campaign'
+      fullPath: '/campaign'
+      preLoaderRoute: typeof CampaignRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/galeri': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CampaignRoute: CampaignRoute,
   GaleriRoute: GaleriRoute,
   Invoice3secondRoute: Invoice3secondRoute,
   KerjaSamaRoute: KerjaSamaRoute,
