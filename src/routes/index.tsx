@@ -15,7 +15,7 @@ import { SiteHeader, SiteShell } from "@/components/site-shell";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
 import { REVIEW_REELS } from "@/data/review-reels";
-import { IG_DM_URL, IG_PROFILE_URL, TIKTOK_URL } from "@/lib/site-links";
+import { IG_CHANNEL_URL, IG_DM_URL, IG_PROFILE_URL, TIKTOK_URL } from "@/lib/site-links";
 
 const REVIEW_CATEGORIES = [
   {
@@ -208,6 +208,33 @@ function Index() {
       </section>
 
       <AboutSection contactUrl={IG_DM_URL} />
+
+      <section className="mx-auto max-w-6xl px-6 pt-10 lg:px-8 lg:pt-14" aria-labelledby="channel-title">
+        <div className="creator-reveal flex flex-col gap-5 rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8 md:flex-row md:items-center md:justify-between md:gap-8">
+          <div className="flex min-w-0 items-start gap-4">
+            <span
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary-foreground/15"
+              aria-hidden="true"
+            >
+              <InstagramIcon className="h-6 w-6" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase opacity-80">Saluran Instagram</p>
+              <h2 id="channel-title" className="creator-section-heading mt-1 text-2xl leading-tight sm:text-3xl">
+                Gabung <span className="italic">Tion Daily.</span>
+              </h2>
+              <p className="mt-2 max-w-md text-sm leading-6 opacity-90">
+                Kabar dan cerita harian dari saya, langsung masuk ke Instagram kamu.
+              </p>
+            </div>
+          </div>
+          <Button asChild size="lg" variant="secondary" className="w-full shrink-0 md:w-auto">
+            <a href={IG_CHANNEL_URL} target="_blank" rel="noreferrer">
+              Gabung sekarang <ArrowUpRight />
+            </a>
+          </Button>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-6xl px-6 py-10 lg:px-8 lg:py-14" aria-labelledby="shortcut-title">
         <h2 id="shortcut-title" className="creator-section-heading text-2xl leading-tight sm:text-3xl">
