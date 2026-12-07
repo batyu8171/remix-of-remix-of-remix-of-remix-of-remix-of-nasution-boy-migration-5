@@ -58,6 +58,10 @@
   --color-bronze-soft: var(--bronze-soft);
   --color-latte: var(--latte);
   --color-latte-soft: var(--latte-soft);
+  --color-menu-blue: var(--menu-blue);
+  --color-menu-blue-deep: var(--menu-blue-deep);
+  --color-menu-red: var(--menu-red);
+  --color-menu-paper: var(--menu-paper);
   --color-bronze-foreground: var(--bronze-foreground);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
@@ -106,6 +110,11 @@
   /* Light coffee browns for the sample link-bio page: page backdrop and its card. */
   --latte: oklch(84% 0.05 68);
   --latte-soft: oklch(91.5% 0.035 72);
+  /* Playful poster palette for the sample digital menu book only. */
+  --menu-blue: oklch(42% 0.19 263);
+  --menu-blue-deep: oklch(29% 0.15 264);
+  --menu-red: oklch(54% 0.21 25);
+  --menu-paper: oklch(97% 0.015 85);
   --bronze-foreground: oklch(98.5% 0.004 80);
   --ink: oklch(20% 0.004 70);
   --ink-foreground: oklch(94% 0.01 80);
@@ -1074,4 +1083,19 @@
   .creator-bean-pattern::before {
     display: none;
   }
+}
+
+/* Sample digital menu book: a tile grid drawn from the menu tokens, so no image file. */
+.creator-menu-grid {
+  background-color: var(--menu-blue);
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--menu-paper) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--menu-paper) 14%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.creator-menu-book {
+  scrollbar-width: none;
+}
+.creator-menu-book::-webkit-scrollbar {
+  display: none;
 }

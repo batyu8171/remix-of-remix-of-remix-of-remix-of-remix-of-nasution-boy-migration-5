@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CampaignRouteImport } from './routes/campaign'
+import { Route as ContohBukuMenuRouteImport } from './routes/contoh-buku-menu'
 import { Route as ContohLinkBioRouteImport } from './routes/contoh-link-bio'
 import { Route as GaleriRouteImport } from './routes/galeri'
 import { Route as Invoice3secondRouteImport } from './routes/invoice-3second'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const CampaignRoute = CampaignRouteImport.update({
   id: '/campaign',
   path: '/campaign',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContohBukuMenuRoute = ContohBukuMenuRouteImport.update({
+  id: '/contoh-buku-menu',
+  path: '/contoh-buku-menu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContohLinkBioRoute = ContohLinkBioRouteImport.update({
@@ -62,6 +68,7 @@ const StorylineCallumRoute = StorylineCallumRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/campaign': typeof CampaignRoute
+  '/contoh-buku-menu': typeof ContohBukuMenuRoute
   '/contoh-link-bio': typeof ContohLinkBioRoute
   '/galeri': typeof GaleriRoute
   '/invoice-3second': typeof Invoice3secondRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/campaign': typeof CampaignRoute
+  '/contoh-buku-menu': typeof ContohBukuMenuRoute
   '/contoh-link-bio': typeof ContohLinkBioRoute
   '/galeri': typeof GaleriRoute
   '/invoice-3second': typeof Invoice3secondRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/campaign': typeof CampaignRoute
+  '/contoh-buku-menu': typeof ContohBukuMenuRoute
   '/contoh-link-bio': typeof ContohLinkBioRoute
   '/galeri': typeof GaleriRoute
   '/invoice-3second': typeof Invoice3secondRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/campaign'
+    | '/contoh-buku-menu'
     | '/contoh-link-bio'
     | '/galeri'
     | '/invoice-3second'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/campaign'
+    | '/contoh-buku-menu'
     | '/contoh-link-bio'
     | '/galeri'
     | '/invoice-3second'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/campaign'
+    | '/contoh-buku-menu'
     | '/contoh-link-bio'
     | '/galeri'
     | '/invoice-3second'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CampaignRoute: typeof CampaignRoute
+  ContohBukuMenuRoute: typeof ContohBukuMenuRoute
   ContohLinkBioRoute: typeof ContohLinkBioRoute
   GaleriRoute: typeof GaleriRoute
   Invoice3secondRoute: typeof Invoice3secondRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/campaign'
       fullPath: '/campaign'
       preLoaderRoute: typeof CampaignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contoh-buku-menu': {
+      id: '/contoh-buku-menu'
+      path: '/contoh-buku-menu'
+      fullPath: '/contoh-buku-menu'
+      preLoaderRoute: typeof ContohBukuMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contoh-link-bio': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CampaignRoute: CampaignRoute,
+  ContohBukuMenuRoute: ContohBukuMenuRoute,
   ContohLinkBioRoute: ContohLinkBioRoute,
   GaleriRoute: GaleriRoute,
   Invoice3secondRoute: Invoice3secondRoute,

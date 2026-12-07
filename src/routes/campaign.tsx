@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BellRing,
+  BookOpen,
+  Link2,
   CircleHelp,
   Check,
   Clock,
@@ -94,6 +96,27 @@ const COMPARISON = {
   after: ["Etalase usaha dengan foto dan video", "Menu berfoto dan harga sekali buka", "Promo dan kode voucher paling atas", "Jam buka, lokasi, dan tanya jawab siap"],
 };
 
+const BONUS_CHOICES = [
+  {
+    icon: Link2,
+    title: "Link bio keren",
+    description: "Satu halaman untuk profil Instagram dan TikTok: menu, promo, jam buka, lokasi, dan tombol pesan.",
+    to: "/contoh-link-bio",
+    className: "bg-ink text-ink-foreground",
+    iconClassName: "bg-bronze-soft text-ink",
+    buttonVariant: "bronze",
+  },
+  {
+    icon: BookOpen,
+    title: "Buku menu digital",
+    description: "Menu bergaya poster yang dibalik per halaman dari HP. Cocok dipasang di QR meja.",
+    to: "/contoh-buku-menu",
+    className: "creator-menu-grid text-menu-paper",
+    iconClassName: "bg-menu-red text-menu-paper",
+    buttonVariant: "secondary",
+  },
+] as const;
+
 const JOIN_STEPS = [
   { title: "Daftar", description: "Isi formulir kerja sama, lalu kirim lewat DM Instagram." },
   { title: "Review", description: "Tion datang, mencoba, dan menceritakan usahamu dalam video." },
@@ -166,6 +189,33 @@ function CampaignPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 pt-10 lg:px-8 lg:pt-14" aria-labelledby="choice-title">
+        <p className="text-xs font-semibold uppercase text-primary">Pilih bonusmu</p>
+        <h2 id="choice-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
+          Satu bonus, <span className="italic text-primary">kamu yang pilih.</span>
+        </h2>
+        <ul className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">
+          {BONUS_CHOICES.map((choice, i) => (
+            <li
+              key={choice.title}
+              style={{ "--creator-delay": `${i * 80}ms` } as CSSProperties}
+              className={`creator-reveal flex flex-col rounded-2xl p-6 ${choice.className}`}
+            >
+              <span className={`grid h-11 w-11 place-items-center rounded-xl ${choice.iconClassName}`} aria-hidden="true">
+                <choice.icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-logo text-xl font-bold">{choice.title}</h3>
+              <p className="mt-1 flex-1 text-sm leading-6 opacity-85">{choice.description}</p>
+              <Button asChild variant={choice.buttonVariant} className="mt-5 w-full rounded-full sm:w-auto sm:self-start">
+                <Link to={choice.to}>
+                  <Eye /> Lihat contohnya
+                </Link>
+              </Button>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 py-10 lg:px-8 lg:py-14" aria-labelledby="linkbio-title">
