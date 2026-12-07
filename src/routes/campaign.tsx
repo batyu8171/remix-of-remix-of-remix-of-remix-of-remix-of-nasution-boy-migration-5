@@ -1,5 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock, Eye, Gift, Link2, MessageCircle, PlayCircle } from "lucide-react";
+import {
+  ArrowRight,
+  BellRing,
+  CircleHelp,
+  Clock,
+  Eye,
+  Gift,
+  Images,
+  MessageCircle,
+  PlayCircle,
+  TicketPercent,
+  UtensilsCrossed,
+} from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { CAMPAIGN } from "@/components/campaign-banner";
@@ -27,24 +39,44 @@ export const Route = createFileRoute("/campaign")({
 
 const LINK_BIO_FEATURES = [
   {
-    icon: Link2,
-    title: "Satu tautan untuk semuanya",
-    description: "Menu, lokasi, dan media sosial usahamu terkumpul di satu halaman rapi.",
+    icon: UtensilsCrossed,
+    title: "Menu berfoto dan harga",
+    description: "Pelanggan melihat menu lengkap dengan foto, harga, dan tanda menu terlaris.",
   },
   {
     icon: MessageCircle,
-    title: "Pelanggan langsung pesan",
-    description: "Tombol WhatsApp di paling atas, jadi yang tertarik tinggal ketuk.",
+    title: "Pesan dan reservasi",
+    description: "Tombol WhatsApp, reservasi meja, dan pesan antar tinggal diketuk.",
+  },
+  {
+    icon: TicketPercent,
+    title: "Promo dan kode voucher",
+    description: "Promo minggu ini tampil paling atas, kodenya bisa disalin sekali ketuk.",
   },
   {
     icon: Clock,
-    title: "Info penting terlihat jelas",
-    description: "Jam buka dan petunjuk arah tampil tanpa perlu ditanya lagi.",
+    title: "Jam buka otomatis",
+    description: "Tanda buka atau tutup berubah sendiri, plus petunjuk arah ke lokasi.",
   },
   {
     icon: PlayCircle,
     title: "Video review ikut tampil",
     description: "Hasil review bareng Tion terpasang, jadi pengunjung langsung percaya.",
+  },
+  {
+    icon: Images,
+    title: "Galeri dan ulasan",
+    description: "Foto tempat, foto menu, dan kata pelanggan dalam satu halaman.",
+  },
+  {
+    icon: CircleHelp,
+    title: "Tanya jawab",
+    description: "Pertanyaan yang sering ditanya sudah terjawab tanpa perlu chat.",
+  },
+  {
+    icon: BellRing,
+    title: "Kumpulkan nomor pelanggan",
+    description: "Pengunjung bisa minta dikabari promo, jadi mereka datang lagi.",
   },
 ];
 
@@ -116,6 +148,9 @@ function CampaignPage() {
         <h2 id="linkbio-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
           Bukan sekadar daftar tautan, <span className="italic text-primary">tapi etalase usahamu.</span>
         </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+          Fitur lengkap yang biasanya berbayar di layanan link bio, di sini jadi bonus campaign.
+        </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {LINK_BIO_FEATURES.map((item, i) => (
             <li
