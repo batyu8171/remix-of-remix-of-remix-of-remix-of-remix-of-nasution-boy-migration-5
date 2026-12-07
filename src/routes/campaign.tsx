@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BellRing,
   CircleHelp,
+  Check,
   Clock,
   Eye,
   Gift,
@@ -11,6 +12,7 @@ import {
   PlayCircle,
   TicketPercent,
   UtensilsCrossed,
+  X,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 
@@ -18,7 +20,7 @@ import { CAMPAIGN } from "@/components/campaign-banner";
 import { LinkBioMock } from "@/components/link-bio-mock";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
-import { LINK_BIO_TERMS } from "@/lib/link-bio-terms";
+import { LINK_BIO_FREE_YEARS, LINK_BIO_REVISIONS_PER_MONTH, LINK_BIO_TERMS } from "@/lib/link-bio-terms";
 
 const TITLE = "Campaign Review bareng Tion — Nasution Boy";
 const DESCRIPTION =
@@ -81,6 +83,17 @@ const LINK_BIO_FEATURES = [
   },
 ];
 
+const HIGHLIGHTS = [
+  { value: `${LINK_BIO_FREE_YEARS} tahun`, label: "gratis" },
+  { value: `${LINK_BIO_REVISIONS_PER_MONTH}x`, label: "revisi per bulan" },
+  { value: `${LINK_BIO_FEATURES.length}`, label: "fitur lengkap" },
+];
+
+const COMPARISON = {
+  before: ["Cuma deretan tombol tautan", "Menu dikirim lewat chat satu per satu", "Promo tenggelam di unggahan lama", "Pelanggan tanya jam buka terus"],
+  after: ["Etalase usaha dengan foto dan video", "Menu berfoto dan harga sekali buka", "Promo dan kode voucher paling atas", "Jam buka, lokasi, dan tanya jawab siap"],
+};
+
 const JOIN_STEPS = [
   { title: "Daftar", description: "Isi formulir kerja sama, lalu kirim lewat DM Instagram." },
   { title: "Review", description: "Tion datang, mencoba, dan menceritakan usahamu dalam video." },
@@ -130,6 +143,15 @@ function CampaignPage() {
                 </Link>
               </Button>
             </div>
+            <dl className="mt-8 grid max-w-md grid-cols-3 gap-2 sm:gap-3">
+              {HIGHLIGHTS.map((item) => (
+                <div key={item.label} className="rounded-2xl border border-ink-foreground/15 bg-ink-foreground/5 px-3 py-3 text-center">
+                  <dt className="sr-only">{item.label}</dt>
+                  <dd className="font-display text-2xl leading-none text-bronze-soft sm:text-3xl">{item.value}</dd>
+                  <dd className="mt-1 text-[0.7rem] leading-4 opacity-80 sm:text-xs">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="creator-reveal relative mx-auto w-full max-w-[17rem] md:mx-0">
@@ -159,7 +181,7 @@ function CampaignPage() {
             <li
               key={item.title}
               style={{ "--creator-delay": `${i * 80}ms` } as CSSProperties}
-              className="creator-reveal rounded-2xl border border-border bg-card p-5"
+              className="creator-reveal rounded-2xl border border-border bg-card p-5 transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-secondary text-primary" aria-hidden="true">
                 <item.icon className="h-5 w-5" />
@@ -169,6 +191,44 @@ function CampaignPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 pb-10 lg:px-8 lg:pb-14" aria-labelledby="compare-title">
+        <h2 id="compare-title" className="creator-section-heading text-2xl leading-tight sm:text-3xl">
+          Link bio biasa <span className="italic text-primary">vs bonus dari Tion.</span>
+        </h2>
+        <div className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">
+          <div className="creator-reveal rounded-2xl border border-border bg-card p-6">
+            <h3 className="font-sans text-base font-semibold text-muted-foreground">Link bio biasa</h3>
+            <ul className="mt-4 space-y-3">
+              {COMPARISON.before.map((text) => (
+                <li key={text} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-muted" aria-hidden="true">
+                    <X className="h-3 w-3" />
+                  </span>
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            style={{ "--creator-delay": "80ms" } as CSSProperties}
+            className="creator-reveal relative overflow-hidden rounded-2xl bg-ink p-6 text-ink-foreground"
+          >
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-bronze/30 blur-3xl" aria-hidden="true" />
+            <h3 className="relative font-sans text-base font-semibold text-bronze-soft">Bonus link bio campaign</h3>
+            <ul className="relative mt-4 space-y-3">
+              {COMPARISON.after.map((text) => (
+                <li key={text} className="flex items-start gap-3 text-sm leading-6">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-bronze-soft text-ink" aria-hidden="true">
+                    <Check className="h-3 w-3" />
+                  </span>
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-10 lg:px-8 lg:pb-14" aria-labelledby="terms-title">
@@ -216,11 +276,22 @@ function CampaignPage() {
               </li>
             ))}
           </ol>
-          <Button asChild size="lg" className="mt-6 w-full sm:w-auto">
-            <Link to="/kerja-sama" hash="formulir">
-              Daftar campaign <ArrowRight />
-            </Link>
-          </Button>
+          <div className="creator-reveal relative mt-8 overflow-hidden rounded-3xl bg-ink p-6 text-ink-foreground sm:p-8 md:flex md:items-center md:justify-between md:gap-8">
+            <div className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-primary/40 blur-3xl" aria-hidden="true" />
+            <div className="relative min-w-0">
+              <p className="font-display text-2xl leading-tight sm:text-3xl">
+                Siap usahamu direview <span className="italic text-bronze-soft">dan punya link bio keren?</span>
+              </p>
+              <p className="mt-2 text-sm leading-6 opacity-80">
+                Gratis {LINK_BIO_FREE_YEARS} tahun, tinggal daftar lewat formulir kerja sama.
+              </p>
+            </div>
+            <Button asChild size="lg" variant="bronze" className="relative mt-5 w-full shrink-0 rounded-full md:mt-0 md:w-auto">
+              <Link to="/kerja-sama" hash="formulir">
+                Daftar campaign <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </SiteShell>
