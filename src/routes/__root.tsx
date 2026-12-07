@@ -10,6 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { installInspectDeterrent } from "@/lib/inspect-deterrent";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import faviconAsset from "@/assets/local/favicon.png";
@@ -128,6 +130,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  useEffect(() => installInspectDeterrent(), []);
   const { queryClient } = Route.useRouteContext();
 
   return (
