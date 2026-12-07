@@ -27,8 +27,8 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
 
   return (
     <section id="tentang" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="about-title">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14 lg:px-8 lg:py-20">
-        <figure className="creator-reveal relative mx-auto w-full max-w-sm lg:max-w-none">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:px-8 lg:py-20">
+        <figure className="creator-reveal relative mx-auto w-full max-w-sm md:max-w-none">
           <div className="absolute -inset-3 -rotate-2 rounded-3xl border border-bronze/40" aria-hidden="true" />
           <img
             src={aboutPhoto}

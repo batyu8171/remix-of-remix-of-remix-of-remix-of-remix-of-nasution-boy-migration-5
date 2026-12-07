@@ -92,7 +92,7 @@ export function CollabSections() {
             </div>
 
             <h2 className="sr-only">Format kerja sama</h2>
-            <ul className="creator-slider mt-7 lg:mt-9 lg:grid lg:grid-cols-4 lg:gap-4">
+            <ul className="creator-slider mt-7 md:grid md:grid-cols-2 md:gap-4 lg:mt-9 lg:grid-cols-4">
               {COLLAB_FORMATS.map((item, i) => (
                 <li
                   key={item.title}

@@ -461,7 +461,7 @@
   }
 
   .creator-hero-content h1 {
-    font-size: 48px;
+    font-size: clamp(2.25rem, 11.8vw, 3rem);
   }
 
   .creator-hero-content > p {

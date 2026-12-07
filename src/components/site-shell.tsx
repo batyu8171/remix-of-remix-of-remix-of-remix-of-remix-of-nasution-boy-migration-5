@@ -19,8 +19,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     <div
       className={
         overlay
-          ? "creator-hero-enter mx-auto flex max-w-6xl items-center justify-between gap-4 bg-ink/50 px-6 py-5 lg:px-8"
-          : "mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3 lg:px-8"
+          ? "creator-hero-enter mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-ink/50 px-5 py-4 sm:px-6 sm:py-5 lg:px-8"
+          : "mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 sm:px-6 lg:px-8"
       }
     >
       <Link to="/" aria-label="Nasution Boy — halaman utama" className="flex items-center gap-3">
