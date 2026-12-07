@@ -64,6 +64,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-focus-outline: var(--focus-outline);
+  --color-focus-halo: var(--focus-halo);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -99,6 +101,8 @@
   --bronze-foreground: oklch(98.5% 0.004 80);
   --ink: oklch(20% 0.004 70);
   --ink-foreground: oklch(94% 0.01 80);
+  --focus-outline: var(--ink);
+  --focus-halo: var(--ink-foreground);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(86% 0.014 80);
@@ -914,4 +918,20 @@
 .creator-shortcut:active { transform: scale(0.99); }
 @media (min-width: 48rem) {
   .creator-app { padding-bottom: 0; }
+}
+
+/* Two contrasting edges stay visible on both light surfaces and dark media.
+   Only keyboard focus is highlighted; pointer interactions keep their styling. */
+:is(a[href], button, [role="button"], [role="menuitem"], [role="tab"]):focus-visible {
+  outline: 3px solid var(--focus-outline);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus-halo);
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  :is(a[href], button, [role="button"], [role="menuitem"], [role="tab"]):focus-visible {
+    outline-color: CanvasText;
+    box-shadow: none;
+  }
 }
