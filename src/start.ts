@@ -1,7 +1,15 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { SECURITY_HEADERS } from "./lib/security-headers";
+import { withSecurityHeaders } from "./lib/security-headers";
+
+const securityHeadersMiddleware = createMiddleware().server(async ({ next }) => {
+  const result = await next();
+  // The error middleware below can hand back a bare Response instead of the usual result object.
+  const response = (result as unknown) instanceof Response ? (result as unknown as Response) : result.response;
+  if (response) withSecurityHeaders(response);
+  return result;
+});
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -18,14 +26,6 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
-const securityHeadersMiddleware = createMiddleware().server(async ({ next }) => {
-  const result = await next();
-  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
-    if (!result.response.headers.has(name)) result.response.headers.set(name, value);
-  }
-  return result;
-});
-
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -40,5 +40,5 @@ const csrfMiddleware = createCsrfMiddleware({
 // user-managed Supabase project is connected, no middleware here sets Authorization, and the
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, securityHeadersMiddleware, csrfMiddleware],
+  requestMiddleware: [securityHeadersMiddleware, errorMiddleware, csrfMiddleware],
 }));

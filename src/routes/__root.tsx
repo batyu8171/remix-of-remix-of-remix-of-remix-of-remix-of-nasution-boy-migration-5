@@ -116,6 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Installed in the shell so the not-found and error screens are covered too.
+  useEffect(() => installInspectDeterrent(), []);
   return (
     <html lang="id">
       <head>
@@ -130,7 +132,6 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  useEffect(() => installInspectDeterrent(), []);
   const { queryClient } = Route.useRouteContext();
 
   return (
