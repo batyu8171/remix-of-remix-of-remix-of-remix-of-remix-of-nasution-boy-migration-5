@@ -68,3 +68,8 @@
 - [x] Campaign "Review bareng Tion": bonus link bio keren untuk usaha (Beranda + Kerja sama)
 - [x] Percantik bagian campaign agar menarik bagi pemilik usaha
 - [x] Halaman baru campaign: tombol "Ikut campaign" membuka halaman dengan contoh link bio keren (seperti Linktree)
+- [x] Contoh link bio jadi halaman sungguhan dengan fitur lengkap (menu berfoto, promo, reservasi, galeri, ulasan, tanya jawab)
+- [x] Animasi kopi buatan AI di bagian atas contoh link bio (referensi Pinterest)
+- [x] Latar link bio cokelat muda dengan ilustrasi biji kopi
+- [x] Hapus rating dari contoh link bio
+- [x] Foto profil contoh link bio memakai logo

@@ -1,6 +1,7 @@
 import { Clock, MapPin, MessageCircle, Play, UtensilsCrossed } from "lucide-react";
 
-import kulinerIllustration from "@/assets/local/illustration-kuliner.webp";
+import beanPoster from "@/assets/local/linkbio/bean-poster.webp";
+import logoKopiKarsa from "@/assets/local/linkbio/logo-kopi-karsa.webp";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { REVIEW_REELS } from "@/data/review-reels";
 
@@ -31,14 +32,14 @@ export function LinkBioMock({ decorative = false }: { decorative?: boolean }) {
         ? { "aria-hidden": true }
         : {
             role: "img",
-            "aria-label": `Contoh link bio untuk ${LINK_BIO_SAMPLE.name}: foto usaha, jam buka, tombol pesan lewat WhatsApp, menu, petunjuk arah, video review dari Tion, serta tautan Instagram dan TikTok.`,
+            "aria-label": `Contoh link bio untuk ${LINK_BIO_SAMPLE.name}: logo usaha, jam buka, tombol pesan lewat WhatsApp, menu, petunjuk arah, video review dari Tion, serta tautan Instagram dan TikTok.`,
           })}
     >
       <div className="overflow-hidden rounded-[1.75rem] bg-background text-foreground">
-        <div className="h-20 bg-linear-to-br from-primary via-bronze to-primary" />
-        <div className="-mt-10 px-4 pb-5 text-center">
-          <div className="mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-full border-4 border-background bg-secondary">
-            <img src={kulinerIllustration} alt="" loading="lazy" decoding="async" className="h-14 w-14 object-contain" />
+        <img src={beanPoster} alt="" width={960} height={540} loading="lazy" decoding="async" className="h-28 w-full object-cover" />
+        <div className="-mt-7 px-4 pb-5 text-center">
+          <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border-4 border-background bg-ink">
+            <img src={logoKopiKarsa} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
           <p className="mt-2 font-logo text-lg font-bold leading-tight">{LINK_BIO_SAMPLE.name}</p>
           <p className="text-[0.6875rem] font-semibold text-primary">{LINK_BIO_SAMPLE.handle}</p>

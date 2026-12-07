@@ -13,14 +13,15 @@ import {
   MessageCircle,
   Play,
   Share2,
-  Star,
   TicketPercent,
   UserPlus,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 
-import kulinerIllustration from "@/assets/local/illustration-kuliner.webp";
+import logoKopiKarsa from "@/assets/local/linkbio/logo-kopi-karsa.webp";
+import beanLoop from "@/assets/local/linkbio/bean-loop.mp4";
+import beanPoster from "@/assets/local/linkbio/bean-poster.webp";
 import photoAmericano from "@/assets/local/linkbio/americano.webp";
 import photoCover from "@/assets/local/linkbio/cover.webp";
 import photoKentang from "@/assets/local/linkbio/kentang.webp";
@@ -123,12 +124,25 @@ function LinkBioSamplePage() {
   const [tab, setTab] = useState<MenuTab>("Semua");
   const [open, setOpen] = useState<boolean | null>(null);
   const noteTimer = useRef<number | undefined>(undefined);
+  const coverRef = useRef<HTMLVideoElement>(null);
 
   // This page sits outside SiteShell, so it resets the scroll position itself when opened from mid-page.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     setOpen(isOpenNow(new Date()));
     return () => window.clearTimeout(noteTimer.current);
+  }, []);
+
+  // The cover loop plays only while it is on screen, and never for visitors who prefer reduced motion.
+  useEffect(() => {
+    const video = coverRef.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
 
   const say = (text: string) => {
@@ -168,7 +182,7 @@ function LinkBioSamplePage() {
   const menu = SAMPLE_MENU.filter((item) => tab === "Semua" || item.tab === tab);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-secondary/70">
+    <div className="creator-bean-pattern flex min-h-dvh flex-col bg-latte">
       <a href="#konten-utama" className="creator-skip-link">
         Lompat ke konten utama
       </a>
@@ -182,10 +196,26 @@ function LinkBioSamplePage() {
       </header>
 
       <main id="konten-utama" tabIndex={-1} className="mx-auto w-full max-w-md flex-1 px-4 pb-10 pt-4">
-        <div className="overflow-hidden rounded-[2rem] bg-background shadow-xl">
-          <div className="relative h-40">
-            <img src={photoCover} alt="" fetchPriority="high" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-linear-to-t from-ink/60 to-transparent" aria-hidden="true" />
+        <div
+          className="creator-bean-pattern overflow-hidden rounded-[2rem] bg-latte-soft shadow-xl"
+          style={{ "--bean-opacity": 0.09 } as CSSProperties}
+        >
+          <div className="relative aspect-video bg-ink">
+            {/* AI-made loop of a floating coffee bean; the poster is its first frame, so it also serves reduced motion. */}
+            <video
+              ref={coverRef}
+              src={beanLoop}
+              poster={beanPoster}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              width={960}
+              height={540}
+              aria-hidden="true"
+              tabIndex={-1}
+              className="h-full w-full object-cover"
+            />
             <button
               type="button"
               onClick={share}
@@ -196,10 +226,10 @@ function LinkBioSamplePage() {
             </button>
           </div>
 
-          <div className="-mt-14 px-5 pb-7">
+          <div className="-mt-12 px-5 pb-7">
             <div className="text-center">
-              <div className="relative mx-auto grid h-28 w-28 place-items-center overflow-hidden rounded-full border-4 border-background bg-secondary shadow-md">
-                <img src={kulinerIllustration} alt="" width={80} height={80} className="h-20 w-20 object-contain" />
+              <div className="relative mx-auto h-28 w-28 overflow-hidden rounded-full border-4 border-latte-soft bg-ink shadow-md">
+                <img src={logoKopiKarsa} alt="" width={320} height={320} className="h-full w-full object-cover" />
               </div>
               <h1 className="mt-3 inline-flex items-center gap-1.5 font-logo text-3xl font-bold leading-tight">
                 {LINK_BIO_SAMPLE.name}
@@ -219,9 +249,6 @@ function LinkBioSamplePage() {
                 )}
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5">
                   <Clock className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> 09.00 – 22.00
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5">
-                  <Star className="h-3.5 w-3.5 fill-current text-bronze" aria-hidden="true" /> 4,9 · 320 ulasan
                 </span>
               </div>
             </div>
@@ -400,13 +427,8 @@ function LinkBioSamplePage() {
               </h2>
               <ul className="mt-3 grid gap-2.5">
                 {REVIEWS.map((review) => (
-                  <li key={review.name} className="rounded-2xl bg-secondary/70 p-4">
-                    <p className="flex gap-0.5 text-bronze" role="img" aria-label="Nilai 5 dari 5">
-                      {[0, 1, 2, 3, 4].map((n) => (
-                        <Star key={n} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                      ))}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-6">“{review.text}”</p>
+                  <li key={review.name} className="rounded-2xl bg-card/80 p-4">
+                    <p className="text-sm leading-6">“{review.text}”</p>
                     <p className="mt-1 text-xs font-semibold text-muted-foreground">{review.name}</p>
                   </li>
                 ))}
@@ -446,7 +468,7 @@ function LinkBioSamplePage() {
             </section>
 
             {/* Promo sign-up */}
-            <form onSubmit={subscribe} className="mt-8 rounded-3xl bg-secondary/70 p-4">
+            <form onSubmit={subscribe} className="mt-8 rounded-3xl bg-card/80 p-4">
               <label htmlFor="promo-wa" className="block text-sm font-semibold">
                 Mau dikabari promo berikutnya?
               </label>
