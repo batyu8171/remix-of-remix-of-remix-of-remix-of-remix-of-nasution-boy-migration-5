@@ -40,3 +40,4 @@ use the editor.
 - Years of experience shown on the site are computed from the start year in `src/lib/experience.ts`, never typed into copy, so the figure stays current.
 - The site is split into app-like pages (`/`, `/review`, `/galeri`, `/kerja-sama`, `/kurasi`) that all render inside `SiteShell` (`src/components/site-shell.tsx`): it owns the header, footer, reveal observer and the phone/tablet bottom tab bar. The home page only previews content; full lists live on their own page.
 - Page changes scroll to the top instantly from `SiteShell` (pathname effect, skipped when a hash is present); router scroll restoration alone left pages mid-scroll because `html` uses smooth scrolling.
+- Hero wordmark sheen is CSS-only, a single short sweep with a solid-text baseline for reduced motion, forced colors, and unsupported text clipping; this preserves readability without continuous distraction.
