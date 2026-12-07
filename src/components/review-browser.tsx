@@ -11,8 +11,18 @@ const REEL_BATCH = 12;
 
 export function ReelCard({ reel, sizes, className = "" }: { reel: Reel; sizes: string; className?: string }) {
   return (
-    <a href={reel.url} target="_blank" rel="noreferrer" className={`creator-reel-card group block min-w-0 ${className}`}>
+    <a href={reel.url} target="_blank" rel="noreferrer" className={`creator-reel-card group row-span-4 grid min-w-0 grid-rows-subgrid gap-y-0 ${className}`}>
       <div className="creator-reel-media relative aspect-[9/16] overflow-hidden rounded-xl bg-ink">
+        {reel.coverLandscape && (
+          <img
+            src={reel.coverThumb}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-xl"
+          />
+        )}
         <img
           src={reel.coverThumb}
           srcSet={`${reel.coverThumb} 320w, ${reel.cover} ${reel.coverWidth}w`}
@@ -21,10 +31,10 @@ export function ReelCard({ reel, sizes, className = "" }: { reel: Reel; sizes: s
           loading="lazy"
           decoding="async"
           fetchPriority="low"
-          className="h-full w-full object-contain object-center"
+          className="relative h-full w-full object-contain object-center"
         />
       </div>
-      <h3 className="mt-3 flex min-h-10 items-start justify-between gap-2 font-sans text-sm font-semibold leading-5 text-foreground">
+      <h3 className="mt-3 flex items-start justify-between gap-2 font-sans text-sm font-semibold leading-5 text-foreground">
         <span className="line-clamp-2">{reel.title}</span>{" "}
         <ArrowUpRight className="creator-reel-arrow h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
       </h3>
@@ -75,7 +85,7 @@ export function ReviewBrowser() {
             setActiveCategory(event.target.value);
             setReelCount(REEL_BATCH);
           }}
-          className="creator-chip-select rounded-full border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="creator-chip-select h-9 rounded-full border border-border bg-muted/60 px-3.5 text-xs font-medium text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {REVIEW_REEL_CATEGORIES.map((category) => (
             <option key={category} value={category}>
@@ -86,7 +96,7 @@ export function ReviewBrowser() {
         <div
           role="group"
           aria-label="Saring review berdasarkan wilayah"
-          className="creator-chip-row flex min-w-0 flex-1 basis-36 flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+          className="creator-chip-row flex min-w-0 flex-1 basis-36 flex-nowrap gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible"
         >
           {REVIEW_REGIONS.map((region) => (
             <button
@@ -97,7 +107,7 @@ export function ReviewBrowser() {
                 setActiveRegion(region);
                 setReelCount(REEL_BATCH);
               }}
-              className="creator-region-pill inline-flex shrink-0 cursor-pointer items-center rounded-full px-3.5 py-1.5 text-xs font-medium"
+              className="creator-region-pill inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-xs font-medium"
             >
               {region}
             </button>
@@ -112,7 +122,7 @@ export function ReviewBrowser() {
         className="creator-filter-group mt-5 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-5"
       >
         {shownReels.map((reel) => (
-          <li key={reel.url} className="min-w-0">
+          <li key={reel.url} className="row-span-4 grid min-w-0 grid-rows-subgrid gap-y-0">
             <ReelCard reel={reel} sizes="(min-width: 1024px) 270px, (min-width: 640px) 31vw, 46vw" />
           </li>
         ))}

@@ -841,6 +841,8 @@ export type ReviewReel = {
   cover: string;
   coverThumb: string;
   coverWidth: number;
+  /** Set when the cover is wider than tall, so the card fills the upright frame behind it. */
+  coverLandscape?: true;
 };
 
 export const REVIEW_REELS: ReviewReel[] = [
@@ -953,6 +955,7 @@ export const REVIEW_REELS: ReviewReel[] = [
     cover: reelCover10,
     coverThumb: reelThumb10,
     coverWidth: 640,
+    coverLandscape: true,
   },
   {
     title: "Cerita kali ini dimulai dari salah satu cafe di Garut yang punya…",

@@ -561,6 +561,20 @@
 }
 .creator-slider::-webkit-scrollbar { display: none; }
 .creator-slide { flex-shrink: 0; scroll-snap-align: start; }
+/* Review slider is a one-row grid so every card shares the same title, place and description rows. */
+.creator-review-slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-columns: calc((100% - 1rem) / 2.2);
+  gap: 0 1rem;
+}
+@media (min-width: 40rem) {
+  .creator-review-slider { grid-auto-columns: calc((100% - 2rem) / 3.15); }
+}
+@media (min-width: 64rem) {
+  .creator-review-slider { grid-auto-columns: calc((100% - 3rem) / 4.15); }
+}
 @media (min-width: 48rem) {
   .creator-slider:not(.creator-review-slider) { display: grid; overflow: visible; margin-inline: 0; padding-inline: 0; padding-bottom: 0; }
 }
@@ -1019,4 +1033,10 @@
   .creator-skip-link {
     border: 1px solid CanvasText;
   }
+}
+
+/* Slider cards share one row, so titles stay on one line and no card leaves a gap under its title. */
+.creator-review-slider .creator-reel-card h3 > span {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
 }
