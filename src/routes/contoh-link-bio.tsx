@@ -133,10 +133,14 @@ function LinkBioSamplePage() {
     return () => window.clearTimeout(noteTimer.current);
   }, []);
 
-  // The cover loop plays only while it is on screen, and never for visitors who prefer reduced motion.
+  // The promo loop plays only while it is on screen, and never for visitors who prefer reduced motion.
   useEffect(() => {
     const video = coverRef.current;
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      return;
+    }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting) void video.play().catch(() => {});
       else video.pause();
@@ -200,22 +204,9 @@ function LinkBioSamplePage() {
           className="creator-bean-pattern overflow-hidden rounded-[2rem] bg-latte-soft shadow-xl"
           style={{ "--bean-opacity": 0.09 } as CSSProperties}
         >
-          <div className="relative aspect-video bg-ink">
-            {/* AI-made loop of a floating coffee bean; the poster is its first frame, so it also serves reduced motion. */}
-            <video
-              ref={coverRef}
-              src={beanLoop}
-              poster={beanPoster}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              width={960}
-              height={540}
-              aria-hidden="true"
-              tabIndex={-1}
-              className="h-full w-full object-cover"
-            />
+          <div className="relative h-40 bg-ink">
+            <img src={photoCover} alt="" fetchPriority="high" width={1000} height={667} className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-linear-to-t from-ink/60 to-transparent" aria-hidden="true" />
             <button
               type="button"
               onClick={share}
@@ -226,7 +217,7 @@ function LinkBioSamplePage() {
             </button>
           </div>
 
-          <div className="-mt-12 px-5 pb-7">
+          <div className="-mt-14 px-5 pb-7">
             <div className="text-center">
               <div className="relative mx-auto h-28 w-28 overflow-hidden rounded-full border-4 border-latte-soft bg-ink shadow-md">
                 <img src={logoKopiKarsa} alt="" width={320} height={320} className="h-full w-full object-cover" />
@@ -255,20 +246,37 @@ function LinkBioSamplePage() {
 
             {/* Promo */}
             <section
-              className="relative mt-6 overflow-hidden rounded-3xl bg-linear-to-br from-ink via-ink to-bronze p-4 text-ink-foreground"
+              className="relative isolate mt-6 flex min-h-44 flex-col justify-center overflow-hidden rounded-3xl bg-ink p-4 text-ink-foreground"
               aria-labelledby="promo-title"
             >
+              {/* AI-made loop of a floating coffee bean, set to the right; the poster is its first frame, so it also serves reduced motion. */}
+              <video
+                ref={coverRef}
+                src={beanLoop}
+                poster={beanPoster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                width={960}
+                height={540}
+                aria-hidden="true"
+                tabIndex={-1}
+                className="absolute inset-y-0 right-0 -z-20 h-full w-auto max-w-none translate-x-[28%] object-cover"
+              />
+              <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/75 to-transparent" aria-hidden="true" />
               <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase text-bronze-soft">
                 <TicketPercent className="h-4 w-4" aria-hidden="true" /> Promo minggu ini
               </p>
-              <h2 id="promo-title" className="mt-1.5 font-sans text-lg font-bold leading-snug">
+              <h2 id="promo-title" className="mt-1.5 max-w-[62%] font-sans text-lg font-bold leading-snug">
                 {PROMO.title}
               </h2>
               <p className="text-xs opacity-80">{PROMO.until}</p>
               <button
                 type="button"
                 onClick={copyCode}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-dashed border-ink-foreground/60 px-4 text-sm font-bold"
+                className="mt-3 inline-flex self-start min-h-11 items-center gap-2 rounded-full border border-dashed border-ink-foreground/60 px-4 text-sm font-bold"
               >
                 {PROMO.code} <Copy className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only">, salin kode promo</span>
@@ -405,7 +413,7 @@ function LinkBioSamplePage() {
                 Galeri
               </h2>
               <ul
-                className="-mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none]"
+                className="-mx-5 mt-3 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none]"
                 tabIndex={0}
                 aria-label="Foto-foto, geser ke samping"
               >

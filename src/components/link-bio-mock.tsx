@@ -1,6 +1,6 @@
 import { Clock, MapPin, MessageCircle, Play, UtensilsCrossed } from "lucide-react";
 
-import beanPoster from "@/assets/local/linkbio/bean-poster.webp";
+import photoCover from "@/assets/local/linkbio/cover.webp";
 import logoKopiKarsa from "@/assets/local/linkbio/logo-kopi-karsa.webp";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { REVIEW_REELS } from "@/data/review-reels";
@@ -36,8 +36,8 @@ export function LinkBioMock({ decorative = false }: { decorative?: boolean }) {
           })}
     >
       <div className="overflow-hidden rounded-[1.75rem] bg-background text-foreground">
-        <img src={beanPoster} alt="" width={960} height={540} loading="lazy" decoding="async" className="h-28 w-full object-cover" />
-        <div className="-mt-7 px-4 pb-5 text-center">
+        <img src={photoCover} alt="" width={1000} height={667} loading="lazy" decoding="async" className="h-24 w-full object-cover" />
+        <div className="-mt-10 px-4 pb-5 text-center">
           <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border-4 border-background bg-ink">
             <img src={logoKopiKarsa} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>

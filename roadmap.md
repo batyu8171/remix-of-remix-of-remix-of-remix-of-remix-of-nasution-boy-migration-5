@@ -73,3 +73,7 @@
 - [x] Latar link bio cokelat muda dengan ilustrasi biji kopi
 - [x] Hapus rating dari contoh link bio
 - [x] Foto profil contoh link bio memakai logo
+- [x] Galeri contoh link bio sejajar dengan isi kartu (tidak mepet kiri)
+- [ ] Video biji kopi dipindah ke banner promo contoh link bio
+- [ ] Banner atas contoh link bio: animasi sinematik biji kopi berubah jadi minuman di cup berlogo Kopi Karsa
+- [ ] Biji kopi di banner promo tetap bergerak terus
