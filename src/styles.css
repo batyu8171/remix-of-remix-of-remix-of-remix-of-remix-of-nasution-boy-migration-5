@@ -798,37 +798,54 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Solid text is the baseline, including reduced motion and unsupported clipping.
-   A single soft sweep settles back to solid text instead of looping forever. */
+/* Solid text is the baseline for reduced motion, forced colors and browsers
+   without text clipping. Otherwise the bronze sheen keeps drifting across. */
 .creator-wordmark {
   display: inline-block;
   color: var(--ink-foreground);
+  background-image: linear-gradient(
+    100deg,
+    var(--ink-foreground) 0%,
+    var(--ink-foreground) 16%,
+    color-mix(in oklab, var(--bronze) 40%, var(--ink-foreground)) 22%,
+    var(--bronze) 26%,
+    color-mix(in oklab, var(--bronze) 55%, var(--ink-foreground)) 31%,
+    var(--ink-foreground) 38%,
+    var(--ink-foreground) 62%,
+    color-mix(in oklab, var(--bronze) 22%, var(--ink-foreground)) 68%,
+    var(--ink-foreground) 74%,
+    var(--ink-foreground) 100%
+  );
+  background-size: 200% 100%;
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .creator-wordmark {
-      background-image: linear-gradient(
-        105deg,
-        var(--ink-foreground) 38%,
-        color-mix(in oklab, var(--bronze) 12%, var(--ink-foreground)) 45%,
-        color-mix(in oklab, var(--bronze) 24%, var(--ink-foreground)) 50%,
-        color-mix(in oklab, var(--bronze) 12%, var(--ink-foreground)) 55%,
-        var(--ink-foreground) 62%
-      );
-      background-size: 300% 100%;
-      background-position: 100% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: creator-wordmark-sheen 4.5s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards;
-    }
+  .creator-wordmark {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .creator-wordmark {
+    animation: creator-wordmark-sheen 7s linear infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  .creator-wordmark {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: CanvasText;
+    animation: none;
   }
 }
 
 @keyframes creator-wordmark-sheen {
-  from { background-position: 100% 0; }
-  to { background-position: 0% 0; }
+  from { background-position: 0 0; }
+  to { background-position: 200% 0; }
 }
 
 /* "Yang saya review": one auto-sliding row of categories */
