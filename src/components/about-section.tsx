@@ -1,17 +1,17 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Handshake, Megaphone, Sparkles } from "lucide-react";
+import { ArrowUpRight, Handshake, Palette, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import aboutPhoto from "@/assets/local/gallery/DSrxELIjyX3-7.webp";
 import { CAREER_START_YEAR, TEAM_SIZE, yearsOfExperience } from "@/lib/experience";
 
 const EXPERTISE = [
   {
-    icon: Sparkles,
+    icon: Palette,
     title: "Branding",
     description: "Membangun citra usaha yang jelas, konsisten, dan mudah diingat.",
   },
   {
-    icon: Megaphone,
+    icon: TrendingUp,
     title: "Marketing",
     description: "Menyusun cara promosi yang tepat sasaran, bukan sekadar ramai.",
   },
@@ -84,9 +84,14 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
               <li
                 key={item.title}
                 style={{ "--creator-delay": `${i * 80}ms` } as CSSProperties}
-                className="creator-reveal flex items-start gap-3 py-4 last:pb-0"
+                className="creator-reveal group flex items-start gap-4 py-4 last:pb-0"
               >
-                <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-bronze" aria-hidden="true" />
+                <span
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-bronze to-bronze/60 text-ink shadow-lg shadow-bronze/20 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none"
+                  aria-hidden="true"
+                >
+                  <item.icon className="h-5 w-5" strokeWidth={2.25} />
+                </span>
                 <div>
                   <h3 className="font-sans text-sm font-semibold sm:text-base">{item.title}</h3>
                   <p className="mt-0.5 text-sm leading-6 opacity-75">{item.description}</p>
