@@ -124,8 +124,14 @@ export function SiteShell({ children, overlayHeader = false }: { children: React
 
   return (
     <div className="creator-site creator-app bg-background text-foreground">
+      <a href="#konten-utama" className="creator-skip-link">
+        Lompat ke konten utama
+      </a>
       {!overlayHeader && <SiteHeader />}
-      <main ref={mainRef}>{children}</main>
+      {/* On the home page the banner carries its own menu inside <main>, so the target moves to the banner text. */}
+      <main ref={mainRef} {...(overlayHeader ? {} : { id: "konten-utama", tabIndex: -1 })}>
+        {children}
+      </main>
 
       <footer className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-6 py-8 sm:flex-row sm:items-center lg:px-8">
         <div>

@@ -935,3 +935,45 @@
     box-shadow: none;
   }
 }
+
+/* Skip link: invisible until keyboard focus reaches it, then a pill above every surface.
+   clip-path keeps it available to screen readers instead of display:none. */
+.creator-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-3xl);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -18px color-mix(in oklab, var(--ink) 60%, transparent);
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.creator-skip-link:focus {
+  clip-path: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-skip-link {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .creator-skip-link {
+    border: 1px solid CanvasText;
+  }
+}

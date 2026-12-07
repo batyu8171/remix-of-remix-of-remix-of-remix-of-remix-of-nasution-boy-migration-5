@@ -42,3 +42,4 @@ use the editor.
 - Page changes scroll to the top instantly from `SiteShell` (pathname effect, skipped when a hash is present); router scroll restoration alone left pages mid-scroll because `html` uses smooth scrolling.
 - Hero wordmark sheen is CSS-only, a single short sweep with a solid-text baseline for reduced motion, forced colors, and unsupported text clipping; this preserves readability without continuous distraction.
 - Links, buttons, and menu/tab controls share a token-based two-tone `:focus-visible` outline in global CSS, with a system-color fallback in forced-colors mode; keyboard focus stays clear on light surfaces and dark media, including portalled controls.
+- `SiteShell` renders the skip link (`.creator-skip-link`) as the first focusable element on every page, targeting `<main id="konten-utama" tabIndex={-1}>`; keep it in `SiteShell` so new pages inherit it, and keep it clipped rather than `display:none` so screen readers still announce it.

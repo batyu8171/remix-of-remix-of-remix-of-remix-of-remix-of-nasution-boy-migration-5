@@ -122,7 +122,11 @@ function Index() {
 
         <SiteHeader overlay />
 
-        <div className="creator-hero-content mx-auto max-w-6xl px-6 pb-8 pt-8 min-[400px]:pb-16 min-[400px]:pt-14 sm:pb-24 sm:pt-24 lg:px-8">
+        <div
+          id="konten-utama"
+          tabIndex={-1}
+          className="creator-hero-content mx-auto max-w-6xl px-6 pb-8 pt-8 min-[400px]:pb-16 min-[400px]:pt-14 sm:pb-24 sm:pt-24 lg:px-8"
+        >
           <h1 className="font-logo text-5xl font-bold leading-none min-[400px]:text-6xl sm:text-8xl">
             <span className="creator-wordmark">Nasution Boy</span><span className="text-bronze">.</span>
           </h1>
