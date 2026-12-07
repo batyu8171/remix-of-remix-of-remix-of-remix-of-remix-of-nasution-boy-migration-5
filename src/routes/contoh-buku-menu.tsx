@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Flame, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import photoBoat from "@/assets/local/bukumenu/boat.webp";
+import photoBoat from "@/assets/local/bukumenu/float-boat.webp";
 import logoSushiNami from "@/assets/local/bukumenu/logo.webp";
-import photoMatcha from "@/assets/local/bukumenu/matcha.webp";
-import photoNigiri from "@/assets/local/bukumenu/nigiri.webp";
-import photoRamen from "@/assets/local/bukumenu/ramen.webp";
-import photoRoll from "@/assets/local/bukumenu/roll.webp";
+import photoMatcha from "@/assets/local/bukumenu/float-matcha.webp";
+import photoNigiri from "@/assets/local/bukumenu/float-nigiri.webp";
+import photoRamen from "@/assets/local/bukumenu/float-ramen.webp";
+import photoRoll from "@/assets/local/bukumenu/float-roll.webp";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +34,9 @@ export const Route = createFileRoute("/contoh-buku-menu")({
 /** Made-up sample business: every name and price below is illustration only. */
 type Dish = { name: string; note: string; price: string; photo?: string; hot?: true };
 type MenuPage = { id: string; tab: string; title: string; subtitle: string; dishes: Dish[]; extras?: { name: string; price: string }[] };
+
+/** Every dish shown as one price row; the first photo floats beside the list. */
+const rowsOf = (page: MenuPage) => [...page.dishes.map((d) => ({ name: d.name, note: d.note, price: d.price, hot: d.hot })), ...(page.extras ?? []).map((e) => ({ ...e, note: undefined, hot: undefined }))];
 
 const MENU_PAGES: MenuPage[] = [
   {
@@ -90,8 +93,7 @@ const MENU_PAGES: MenuPage[] = [
   },
 ];
 
-/** Slight tilts give the price stickers and labels their hand-placed, playful look. */
-const TILTS = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3"] as const;
+
 
 function MenuBookPage() {
   const bookRef = useRef<HTMLDivElement>(null);
@@ -131,7 +133,7 @@ function MenuBookPage() {
       <a href="#konten-utama" className="creator-skip-link">
         Lompat ke konten utama
       </a>
-      <header className="bg-menu-blue-deep">
+      <header className="border-b border-menu-paper/10">
         <div className="mx-auto flex w-full max-w-md items-center justify-between gap-3 px-4 py-2.5 text-xs">
           <Link to="/campaign" className="inline-flex min-h-9 items-center gap-1.5 font-semibold">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Kembali
@@ -148,7 +150,7 @@ function MenuBookPage() {
             width={320}
             height={320}
             fetchPriority="high"
-            className="h-16 w-16 shrink-0 rounded-full border-4 border-menu-paper bg-menu-paper object-cover shadow-lg"
+            className="h-16 w-16 shrink-0 rounded-full border-2 border-menu-red bg-menu-paper object-cover shadow-lg"
           />
           <div className="min-w-0">
             <p className="font-logo text-sm font-semibold opacity-90">Irasshaimase, selamat datang!</p>
@@ -156,7 +158,7 @@ function MenuBookPage() {
           </div>
         </div>
 
-        <nav aria-label="Bab menu" className="sticky top-0 z-20 mt-5 flex gap-2 overflow-x-auto bg-menu-blue-deep/90 px-4 py-2.5 shadow-lg backdrop-blur">
+        <nav aria-label="Bab menu" className="sticky top-0 z-20 mt-5 flex gap-2 overflow-x-auto bg-menu-ink/85 px-4 py-2.5 shadow-lg backdrop-blur">
           {MENU_PAGES.map((page, i) => (
             <button
               key={page.id}
@@ -164,8 +166,8 @@ function MenuBookPage() {
               onClick={() => goTo(i)}
               aria-current={current === i ? "page" : undefined}
               className={cn(
-                "min-h-9 shrink-0 rounded-full border-2 border-menu-paper px-4 font-logo text-sm font-bold transition-colors",
-                current === i ? "bg-menu-paper text-menu-blue" : "bg-transparent text-menu-paper hover:bg-menu-paper/15",
+                "min-h-9 shrink-0 rounded-full border-2 border-menu-paper/40 px-4 font-logo text-sm font-bold transition-colors",
+                current === i ? "border-menu-red bg-menu-red text-menu-paper" : "bg-transparent text-menu-paper hover:bg-menu-paper/15",
               )}
             >
               {page.tab}
@@ -173,86 +175,57 @@ function MenuBookPage() {
           ))}
         </nav>
 
-        <div
-          ref={bookRef}
-          className="mt-4 flex flex-col gap-6 px-4">
-          {MENU_PAGES.map((page, i) => (
-            <section
-              key={page.id}
-              data-page={i}
-              aria-labelledby={`bab-${page.id}`}
-              className="relative scroll-mt-20 overflow-hidden rounded-[1.75rem] border-4 border-menu-paper bg-menu-blue-deep p-5 shadow-2xl"
-            >
-              <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-menu-red/40 blur-2xl" aria-hidden="true" />
-              <p className="relative text-[0.7rem] font-semibold uppercase tracking-wider opacity-80">
-                Halaman {i + 1} dari {MENU_PAGES.length}
-              </p>
-              <h2
-                id={`bab-${page.id}`}
-                className={cn(
-                  "relative mt-2 inline-block rounded-lg bg-menu-red px-4 py-1.5 font-logo text-3xl font-extrabold leading-tight shadow-lg",
-                  TILTS[i % TILTS.length],
-                )}
-              >
-                {page.title}
-              </h2>
-              <p className="relative mt-2 text-sm opacity-90">{page.subtitle}</p>
-
-              <ul className={cn("relative mt-5 grid gap-4", page.dishes.length > 1 && "grid-cols-2")}>
-                {page.dishes.map((dish, d) => (
-                  <li key={dish.name} className="min-w-0">
-                    <div className="relative">
-                      {dish.photo && (
-                        <img
-                          src={dish.photo}
-                          alt={dish.name}
-                          width={640}
-                          height={640}
-                          loading={i === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                          className={cn(
-                            "w-full rounded-2xl border-4 border-menu-paper object-cover",
-                            page.dishes.length > 1 ? "aspect-square" : "aspect-[4/3]",
-                          )}
-                        />
-                      )}
-                      <span
-                        className={cn(
-                          "absolute -bottom-3 -right-2 rounded-xl bg-menu-red px-2.5 py-1 font-logo text-xl font-extrabold shadow-lg",
-                          TILTS[(d + i + 1) % TILTS.length],
+        <div ref={bookRef} className="mt-6 flex flex-col gap-14">
+          {MENU_PAGES.map((page, i) => {
+            const photo = page.dishes.find((d) => d.photo)?.photo;
+            const flip = i % 2 === 1;
+            return (
+              <section key={page.id} data-page={i} aria-labelledby={`bab-${page.id}`} className="relative scroll-mt-20">
+                <div className={cn("relative flex items-end gap-2 px-4", flip && "flex-row-reverse")}>
+                  <div className={cn("min-w-0 flex-1 pb-6", flip && "text-right")}>
+                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-menu-red">
+                      {String(i + 1).padStart(2, "0")} / {String(MENU_PAGES.length).padStart(2, "0")}
+                    </p>
+                    <h2 id={`bab-${page.id}`} className="mt-2 font-logo text-4xl font-extrabold uppercase leading-[0.95]">
+                      {page.title}
+                    </h2>
+                    <p className="mt-2 text-sm opacity-80">{page.subtitle}</p>
+                  </div>
+                  {photo && (
+                    <img
+                      src={photo}
+                      alt={page.dishes[0]?.name ?? page.title}
+                      width={720}
+                      height={720}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      style={{ animationDelay: `${i * -1.5}s` }}
+                      className={cn("creator-menu-float w-[55%] shrink-0 mix-blend-lighten", flip ? "-ml-6" : "-mr-6")}
+                    />
+                  )}
+                </div>
+                <ul className={cn("relative mx-4 space-y-4 border-menu-red bg-menu-paper/5 p-5 backdrop-blur-sm", flip ? "border-r-4" : "border-l-4")}>
+                  {rowsOf(page).map((row) => (
+                    <li key={row.name}>
+                      <div className="flex items-baseline gap-2">
+                        <span className="min-w-0 font-logo text-base font-bold">{row.name}</span>
+                        {row.hot && (
+                          <span className="shrink-0 rounded-sm bg-menu-red px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider">Terlaris</span>
                         )}
-                      >
-                        {dish.price}
-                      </span>
-                      {dish.hot && (
-                        <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-menu-paper px-2 py-0.5 text-[0.7rem] font-bold text-menu-red">
-                          <Flame className="h-3 w-3" aria-hidden="true" /> Terlaris
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="mt-4 font-logo text-lg font-bold leading-tight">{dish.name}</h3>
-                    <p className="text-xs opacity-80">{dish.note}</p>
-                  </li>
-                ))}
-              </ul>
-
-              {page.extras && (
-                <ul className="relative mt-5 space-y-2 rounded-2xl bg-menu-paper p-4 text-menu-blue-deep">
-                  {page.extras.map((extra) => (
-                    <li key={extra.name} className="flex items-baseline gap-2 text-sm font-semibold">
-                      <span className="min-w-0">{extra.name}</span>
-                      <span className="flex-1 border-b-2 border-dotted border-menu-blue/40" aria-hidden="true" />
-                      <span className="font-logo text-base font-extrabold text-menu-red">{extra.price}</span>
+                        <span className="flex-1 border-b-2 border-dotted border-menu-paper/30" aria-hidden="true" />
+                        <span className="font-logo text-lg font-extrabold text-menu-red">{row.price}</span>
+                      </div>
+                      {row.note && <p className="text-xs opacity-75">{row.note}</p>}
                     </li>
                   ))}
                 </ul>
-              )}
-              <p className="relative mt-4 text-[0.7rem] opacity-70">Harga belum termasuk pajak · contoh ilustrasi</p>
-            </section>
-          ))}
+                <p className="mx-4 mt-3 text-[0.7rem] opacity-75">Harga belum termasuk pajak · contoh ilustrasi</p>
+              </section>
+            );
+          })}
         </div>
 
-        <div className="mx-4 mt-8 rounded-[1.75rem] border-4 border-menu-paper bg-menu-red p-5 shadow-2xl">
+        <div className="mx-4 mt-8 rounded-[1.75rem] bg-menu-red p-5 shadow-2xl">
           <p className="inline-flex items-center gap-1.5 font-logo text-sm font-bold">
             <Sparkles className="h-4 w-4" aria-hidden="true" /> Bonus campaign
           </p>

@@ -62,6 +62,7 @@
   --color-menu-blue-deep: var(--menu-blue-deep);
   --color-menu-red: var(--menu-red);
   --color-menu-paper: var(--menu-paper);
+  --color-menu-ink: var(--menu-ink);
   --color-bronze-foreground: var(--bronze-foreground);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
@@ -115,6 +116,7 @@
   --menu-blue-deep: oklch(29% 0.15 264);
   --menu-red: oklch(54% 0.21 25);
   --menu-paper: oklch(97% 0.015 85);
+  --menu-ink: oklch(0% 0 0);
   --bronze-foreground: oklch(98.5% 0.004 80);
   --ink: oklch(20% 0.004 70);
   --ink-foreground: oklch(94% 0.01 80);
@@ -1085,17 +1087,20 @@
   }
 }
 
-/* Sample digital menu book: a tile grid drawn from the menu tokens, so no image file. */
+/* Sample digital menu book: cinematic black stage with a soft red glow, so floating food photos (shot on black) blend in. */
 .creator-menu-grid {
-  background-color: var(--menu-blue);
+  background-color: var(--menu-ink);
   background-image:
-    linear-gradient(color-mix(in oklab, var(--menu-paper) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--menu-paper) 14%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
+    radial-gradient(60% 40% at 85% 10%, color-mix(in oklab, var(--menu-red) 28%, transparent), transparent 70%),
+    radial-gradient(50% 35% at 0% 60%, color-mix(in oklab, var(--menu-red) 16%, transparent), transparent 70%);
 }
-.creator-menu-book {
-  scrollbar-width: none;
+.creator-menu-float {
+  animation: creator-menu-float 6s ease-in-out infinite;
 }
-.creator-menu-book::-webkit-scrollbar {
-  display: none;
+@keyframes creator-menu-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creator-menu-float { animation: none; }
 }
