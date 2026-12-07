@@ -78,3 +78,4 @@
 - [x] Banner atas contoh link bio: animasi sinematik biji kopi berubah jadi minuman di cup berlogo Kopi Karsa
 - [x] Biji kopi di banner promo tetap bergerak terus
 - [x] Tingkatkan keamanan situs (permintaan: jangan bisa diinspeksi orang)
+- [x] Hapus fitur saran AI dari halaman Kurasi (pemilik: tidak usah ada)

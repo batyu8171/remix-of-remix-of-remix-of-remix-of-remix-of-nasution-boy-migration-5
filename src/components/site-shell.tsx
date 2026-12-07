@@ -151,9 +151,6 @@ export function SiteShell({ children, overlayHeader = false }: { children: React
           <a href={THREADS_URL} target="_blank" rel="noreferrer" className="hover:text-primary">
             Threads
           </a>
-          <Link to="/kurasi" className="hover:text-primary">
-            Kurasi konten
-          </Link>
         </div>
       </footer>
 
