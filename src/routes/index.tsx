@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import { ArrowRight, ArrowUpRight, Handshake, Images } from "lucide-react";
+import { type CSSProperties, useEffect, useRef } from "react";
+import { ArrowRight, ArrowUpRight, AtSign, Handshake, Images } from "lucide-react";
 
 import heroVideo from "@/assets/local/hero-mie-tumpah.mp4";
 import heroPoster from "@/assets/local/hero-mie-tumpah-poster.webp";
@@ -15,7 +15,35 @@ import { SiteHeader, SiteShell } from "@/components/site-shell";
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
 import { REVIEW_REELS } from "@/data/review-reels";
-import { IG_CHANNEL_URL, IG_DM_URL, IG_PROFILE_URL, TIKTOK_URL } from "@/lib/site-links";
+import { IG_CHANNEL_URL, IG_DM_URL, IG_PROFILE_URL, THREADS_URL, TIKTOK_URL } from "@/lib/site-links";
+
+/** Places visitors are invited to follow; both cards share one layout so they stay the same size. */
+const FOLLOW_LINKS = [
+  {
+    eyebrow: "Saluran Instagram",
+    lead: "Gabung",
+    name: "Tion Daily.",
+    description: "Kabar dan cerita harian dari saya, langsung masuk ke Instagram kamu.",
+    cta: "Gabung sekarang",
+    url: IG_CHANNEL_URL,
+    icon: InstagramIcon,
+    tone: "bg-primary text-primary-foreground",
+    iconTone: "bg-primary-foreground/15",
+    buttonVariant: "secondary",
+  },
+  {
+    eyebrow: "Threads",
+    lead: "Ikuti",
+    name: "@nasutionboy.",
+    description: "Obrolan singkat dan pikiran sehari-hari saya di Threads.",
+    cta: "Ikuti di Threads",
+    url: THREADS_URL,
+    icon: AtSign,
+    tone: "border border-border bg-card text-card-foreground",
+    iconTone: "bg-secondary text-primary",
+    buttonVariant: "default",
+  },
+] as const;
 
 const REVIEW_CATEGORIES = [
   {
@@ -209,31 +237,37 @@ function Index() {
 
       <AboutSection contactUrl={IG_DM_URL} />
 
-      <section className="mx-auto max-w-6xl px-6 pt-10 lg:px-8 lg:pt-14" aria-labelledby="channel-title">
-        <div className="creator-reveal flex flex-col gap-5 rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8 md:flex-row md:items-center md:justify-between md:gap-8">
-          <div className="flex min-w-0 items-start gap-4">
-            <span
-              className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary-foreground/15"
-              aria-hidden="true"
+      <section className="mx-auto max-w-6xl px-6 pt-10 lg:px-8 lg:pt-14" aria-labelledby="follow-title">
+        <h2 id="follow-title" className="sr-only">
+          Ikuti Nasution Boy
+        </h2>
+        <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
+          {FOLLOW_LINKS.map((item, i) => (
+            <li
+              key={item.url}
+              style={{ "--creator-delay": `${i * 80}ms` } as CSSProperties}
+              className={`creator-reveal flex flex-col gap-5 rounded-2xl p-6 sm:p-7 ${item.tone}`}
             >
-              <InstagramIcon className="h-6 w-6" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase opacity-80">Saluran Instagram</p>
-              <h2 id="channel-title" className="creator-section-heading mt-1 text-2xl leading-tight sm:text-3xl">
-                Gabung <span className="italic">Tion Daily.</span>
-              </h2>
-              <p className="mt-2 max-w-md text-sm leading-6 opacity-90">
-                Kabar dan cerita harian dari saya, langsung masuk ke Instagram kamu.
-              </p>
-            </div>
-          </div>
-          <Button asChild size="lg" variant="secondary" className="w-full shrink-0 md:w-auto">
-            <a href={IG_CHANNEL_URL} target="_blank" rel="noreferrer">
-              Gabung sekarang <ArrowUpRight />
-            </a>
-          </Button>
-        </div>
+              <div className="flex min-w-0 flex-1 items-start gap-4">
+                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${item.iconTone}`} aria-hidden="true">
+                  <item.icon className="h-6 w-6" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase opacity-80">{item.eyebrow}</p>
+                  <h3 className="creator-section-heading mt-1 text-2xl leading-tight sm:text-3xl">
+                    {item.lead} <span className="italic">{item.name}</span>
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 opacity-90">{item.description}</p>
+                </div>
+              </div>
+              <Button asChild size="lg" variant={item.buttonVariant} className="w-full">
+                <a href={item.url} target="_blank" rel="noreferrer">
+                  {item.cta} <ArrowUpRight />
+                </a>
+              </Button>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-10 lg:px-8 lg:py-14" aria-labelledby="shortcut-title">

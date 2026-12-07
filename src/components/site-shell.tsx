@@ -4,7 +4,7 @@ import { ArrowUpRight, Clapperboard, Handshake, Home, Images } from "lucide-reac
 
 import logoNb from "@/assets/local/logo-nb.webp";
 import { Button } from "@/components/ui/button";
-import { IG_CHANNEL_URL, IG_DM_URL, IG_PROFILE_URL, TIKTOK_URL } from "@/lib/site-links";
+import { IG_CHANNEL_URL, IG_DM_URL, IG_PROFILE_URL, THREADS_URL, TIKTOK_URL } from "@/lib/site-links";
 
 const TABS = [
   { to: "/", label: "Beranda", icon: Home, exact: true },
@@ -147,6 +147,9 @@ export function SiteShell({ children, overlayHeader = false }: { children: React
           </a>
           <a href={IG_CHANNEL_URL} target="_blank" rel="noreferrer" className="hover:text-primary">
             Tion Daily
+          </a>
+          <a href={THREADS_URL} target="_blank" rel="noreferrer" className="hover:text-primary">
+            Threads
           </a>
           <Link to="/kurasi" className="hover:text-primary">
             Kurasi konten
