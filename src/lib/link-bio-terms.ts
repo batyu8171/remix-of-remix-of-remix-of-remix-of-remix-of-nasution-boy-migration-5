@@ -3,12 +3,15 @@ import { BadgePlus, CalendarCheck, Globe, ImagePlus, Palette, type LucideIcon } 
 /** How long the bonus link bio stays free, as set by the owner. */
 export const LINK_BIO_FREE_YEARS = 1;
 
+/** How many change requests a business gets each month during the free period, as set by the owner. */
+export const LINK_BIO_REVISIONS_PER_MONTH = 2;
+
 /** Terms of the bonus link bio, as set by the owner; wording polished, substance unchanged. */
 export const LINK_BIO_TERMS: readonly { icon: LucideIcon; title: string; description: string }[] = [
   {
     icon: CalendarCheck,
     title: `Gratis selama ${LINK_BIO_FREE_YEARS} tahun`,
-    description: "Selama masa gratis, kamu bisa request perubahan menu, foto, dan isi lain yang ada di fiturnya.",
+    description: `Selama masa gratis, kamu dapat jatah ${LINK_BIO_REVISIONS_PER_MONTH} kali revisi per bulan untuk mengubah menu, foto, dan isi lain yang ada di fiturnya.`,
   },
   {
     icon: Globe,
