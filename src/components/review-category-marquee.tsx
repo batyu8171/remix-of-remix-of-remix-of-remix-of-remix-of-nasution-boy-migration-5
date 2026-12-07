@@ -139,6 +139,7 @@ export function ReviewCategoryMarquee({ categories }: { categories: ReviewCatego
                   alt=""
                   width={512}
                   height={512}
+                  loading="lazy"
                   decoding="async"
                   draggable={false}
                   className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"

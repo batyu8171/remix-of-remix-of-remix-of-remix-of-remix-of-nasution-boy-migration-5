@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight, Handshake, Images } from "lucide-react";
 
 import heroVideo from "@/assets/local/hero-mie-tumpah.mp4";
+import heroVideoSmall from "@/assets/local/hero-mie-tumpah-480.mp4";
 import heroPoster from "@/assets/local/hero-mie-tumpah-poster.webp";
 import kulinerIllustration from "@/assets/local/illustration-kuliner.webp";
 import penginapanIllustration from "@/assets/local/illustration-penginapan.webp";
@@ -106,7 +107,6 @@ function Index() {
       <section className="creator-hero relative isolate overflow-hidden bg-ink text-ink-foreground">
         <video
           ref={heroVideoRef}
-          src={heroVideo}
           poster={heroPoster}
           width={1280}
           height={720}
@@ -117,7 +117,11 @@ function Index() {
           preload="metadata"
           aria-label="Video semangkuk mie kuning yang tumpah melayang keluar dari mangkuk"
           className="creator-hero-image absolute inset-0 -z-20 h-full w-full object-cover"
-        />
+        >
+          {/* Phones get a lighter 480p copy so the page opens faster on mobile data. */}
+          <source media="(max-width: 767px)" src={heroVideoSmall} type="video/mp4" />
+          <source src={heroVideo} type="video/mp4" />
+        </video>
         <div className="creator-hero-overlay absolute inset-0 -z-10" />
         <div className="creator-hero-light pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
