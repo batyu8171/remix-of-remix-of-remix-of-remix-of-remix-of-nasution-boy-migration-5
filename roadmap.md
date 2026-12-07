@@ -80,3 +80,4 @@
 - [x] Tingkatkan keamanan situs (permintaan: jangan bisa diinspeksi orang)
 - [x] Hapus fitur saran AI dari halaman Kurasi (pemilik: tidak usah ada)
 - [x] Tonjolkan program link bio di banner utama Beranda
+- [x] Halaman Campaign: hapus tulisan di bawah gambar HP, ganti tombol di HP

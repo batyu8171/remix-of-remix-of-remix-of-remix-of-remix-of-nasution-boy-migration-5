@@ -131,15 +131,17 @@ function CampaignPage() {
             </div>
           </div>
 
-          <figure className="creator-reveal mx-auto w-full max-w-[17rem] md:mx-0">
+          <div className="creator-reveal relative mx-auto w-full max-w-[17rem] md:mx-0">
             <LinkBioMock />
-            <figcaption className="mt-4 text-center text-xs opacity-70">
-              Contoh link bio. Nama usaha hanya ilustrasi.{" "}
-              <Link to="/contoh-link-bio" className="font-semibold underline underline-offset-4">
-                Buka contohnya
-              </Link>
-            </figcaption>
-          </figure>
+            {/* The phone is a picture, so the button sits on top of it rather than inside it. */}
+            <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center rounded-b-[1.75rem] bg-linear-to-t from-ink via-ink/80 to-transparent px-3 pb-5 pt-16">
+              <Button asChild variant="bronze" className="pointer-events-auto rounded-full shadow-lg">
+                <Link to="/contoh-link-bio">
+                  <Eye /> Lihat contohnya
+                </Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
