@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAREER_START_YEAR, TEAM_SIZE, yearsOfExperience } from "@/lib/experience";
+import { BRAND_COUNT, CAREER_START_YEAR, TEAM_SIZE, yearsOfExperience } from "@/lib/experience";
 
 describe("years of experience", () => {
   it("starts counting from 2017", () => {
@@ -16,5 +16,9 @@ describe("years of experience", () => {
 
   it("states a team of more than 150", () => {
     expect(TEAM_SIZE).toBe(150);
+  });
+
+  it("states more than 500 brands worked with", () => {
+    expect(BRAND_COUNT).toBe(500);
   });
 });

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { ArrowUpRight, Handshake, Palette, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import aboutPhoto from "@/assets/local/gallery/DSrxELIjyX3-7.webp";
-import { CAREER_START_YEAR, TEAM_SIZE, yearsOfExperience } from "@/lib/experience";
+import { BRAND_COUNT, CAREER_START_YEAR, TEAM_SIZE, yearsOfExperience } from "@/lib/experience";
 
 const EXPERTISE = [
   {
@@ -65,19 +65,26 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
 
         {/* Tablet: full-width card under photo + text; desktop: second row of the text column. */}
         <div className="creator-reveal rounded-2xl md:col-span-2 lg:col-span-1 lg:col-start-2 border border-ink-foreground/15 bg-ink-foreground/5 p-5 sm:p-7">
-          <dl className="grid grid-cols-2 gap-4">
+          <dl className="grid grid-cols-3 gap-3 sm:gap-4">
             <div>
-              <dd className="font-display text-5xl leading-none text-bronze sm:text-6xl">{years}</dd>
-              <dt className="mt-2 text-sm leading-5">
+              <dd className="font-display text-[clamp(2.25rem,11vw,3rem)] leading-none text-bronze sm:text-6xl">{years}</dd>
+              <dt className="mt-2 text-xs leading-4 sm:text-sm sm:leading-5">
                 <span className="block font-semibold">tahun pengalaman</span>
                 <span className="block opacity-70">{CAREER_START_YEAR} – sekarang</span>
               </dt>
             </div>
-            <div className="border-l border-ink-foreground/15 pl-4">
-              <dd className="font-display text-5xl leading-none text-bronze sm:text-6xl">{TEAM_SIZE}+</dd>
-              <dt className="mt-2 text-sm leading-5">
+            <div className="border-l border-ink-foreground/15 pl-3 sm:pl-4">
+              <dd className="font-display text-[clamp(2.25rem,11vw,3rem)] leading-none text-bronze sm:text-6xl">{TEAM_SIZE}+</dd>
+              <dt className="mt-2 text-xs leading-4 sm:text-sm sm:leading-5">
                 <span className="block font-semibold">anggota tim</span>
                 <span className="block opacity-70">siap bantu usahamu</span>
+              </dt>
+            </div>
+            <div className="border-l border-ink-foreground/15 pl-3 sm:pl-4">
+              <dd className="font-display text-[clamp(2.25rem,11vw,3rem)] leading-none text-bronze sm:text-6xl">{BRAND_COUNT}+</dd>
+              <dt className="mt-2 text-xs leading-4 sm:text-sm sm:leading-5">
+                <span className="block font-semibold">brand</span>
+                <span className="block opacity-70">sudah bekerja sama</span>
               </dt>
             </div>
           </dl>

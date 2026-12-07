@@ -8,3 +8,6 @@ export function yearsOfExperience(now: Date = new Date()): number {
 
 /** Team members available to help client businesses, as stated by the owner ("more than 150"). */
 export const TEAM_SIZE = 150;
+
+/** Brands that have worked with Nasution Boy, as stated by the owner ("more than 500"). */
+export const BRAND_COUNT = 500;
