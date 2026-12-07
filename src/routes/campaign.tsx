@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock, Gift, Link2, MessageCircle, PlayCircle } from "lucide-react";
+import { ArrowRight, Clock, Eye, Gift, Link2, MessageCircle, PlayCircle } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { CAMPAIGN } from "@/components/campaign-banner";
@@ -86,13 +86,26 @@ function CampaignPage() {
                   Daftar campaign <ArrowRight />
                 </Link>
               </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="w-full border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground sm:w-auto"
+              >
+                <Link to="/contoh-link-bio">
+                  <Eye /> Lihat contoh link bio
+                </Link>
+              </Button>
             </div>
           </div>
 
           <figure className="creator-reveal mx-auto w-full max-w-[17rem] md:mx-0">
             <LinkBioMock />
             <figcaption className="mt-4 text-center text-xs opacity-70">
-              Contoh link bio. Nama usaha hanya ilustrasi.
+              Contoh link bio. Nama usaha hanya ilustrasi.{" "}
+              <Link to="/contoh-link-bio" className="font-semibold underline underline-offset-4">
+                Buka contohnya
+              </Link>
             </figcaption>
           </figure>
         </div>
