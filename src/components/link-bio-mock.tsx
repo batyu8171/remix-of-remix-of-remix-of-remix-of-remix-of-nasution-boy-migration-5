@@ -35,10 +35,10 @@ export function LinkBioMock({ decorative = false }: { decorative?: boolean }) {
             "aria-label": `Contoh link bio untuk ${LINK_BIO_SAMPLE.name}: logo usaha, jam buka, tombol pesan lewat WhatsApp, menu, petunjuk arah, video review dari Tion, serta tautan Instagram dan TikTok.`,
           })}
     >
-      <div className="overflow-hidden rounded-[1.75rem] bg-background text-foreground">
+      <div className="creator-bean-pattern overflow-hidden rounded-[1.75rem] bg-latte-soft text-foreground">
         <img src={cupPoster} alt="" width={960} height={540} loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
         <div className="-mt-7 px-4 pb-5 text-center">
-          <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border-4 border-background bg-ink">
+          <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border-4 border-latte-soft bg-ink shadow-md">
             <img src={logoKopiKarsa} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
           <p className="mt-2 font-logo text-lg font-bold leading-tight">{LINK_BIO_SAMPLE.name}</p>
