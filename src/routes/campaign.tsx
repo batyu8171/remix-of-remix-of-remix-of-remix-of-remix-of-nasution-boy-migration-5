@@ -18,6 +18,7 @@ import { CAMPAIGN } from "@/components/campaign-banner";
 import { LinkBioMock } from "@/components/link-bio-mock";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
+import { LINK_BIO_TERMS } from "@/lib/link-bio-terms";
 
 const TITLE = "Campaign Review bareng Tion — Nasution Boy";
 const DESCRIPTION =
@@ -168,6 +169,28 @@ function CampaignPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 pb-10 lg:px-8 lg:pb-14" aria-labelledby="terms-title">
+        <div className="creator-reveal rounded-3xl border border-border bg-card p-6 sm:p-8 lg:p-10">
+          <p className="text-xs font-semibold uppercase text-primary">Ketentuan link bio</p>
+          <h2 id="terms-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-3xl">
+            Yang kamu dapat, <span className="italic text-primary">jelas dari awal.</span>
+          </h2>
+          <ul className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {LINK_BIO_TERMS.map((term) => (
+              <li key={term.title} className="flex items-start gap-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary" aria-hidden="true">
+                  <term.icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-sans text-base font-semibold">{term.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">{term.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="bg-secondary/60" aria-labelledby="join-title">

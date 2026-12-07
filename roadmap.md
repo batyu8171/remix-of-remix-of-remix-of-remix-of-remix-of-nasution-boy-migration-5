@@ -81,3 +81,4 @@
 - [x] Hapus fitur saran AI dari halaman Kurasi (pemilik: tidak usah ada)
 - [x] Tonjolkan program link bio di banner utama Beranda
 - [x] Halaman Campaign: hapus tulisan di bawah gambar HP, ganti tombol di HP
+- [x] Halaman Campaign: bagian Ketentuan link bio (subdomain, domain sendiri berbayar, request tema, foto/menu bebas, gratis 1 tahun)
