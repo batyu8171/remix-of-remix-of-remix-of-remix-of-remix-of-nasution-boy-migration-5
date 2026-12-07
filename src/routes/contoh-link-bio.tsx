@@ -21,6 +21,8 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 
 import logoKopiKarsa from "@/assets/local/linkbio/logo-kopi-karsa.webp";
 import beanLoop from "@/assets/local/linkbio/bean-loop.mp4";
+import beansToCup from "@/assets/local/linkbio/beans-to-cup.mp4";
+import cupPoster from "@/assets/local/linkbio/cup-poster.webp";
 import beanPoster from "@/assets/local/linkbio/bean-poster.webp";
 import photoAmericano from "@/assets/local/linkbio/americano.webp";
 import photoCover from "@/assets/local/linkbio/cover.webp";
@@ -124,6 +126,7 @@ function LinkBioSamplePage() {
   const [tab, setTab] = useState<MenuTab>("Semua");
   const [open, setOpen] = useState<boolean | null>(null);
   const noteTimer = useRef<number | undefined>(undefined);
+  const bannerRef = useRef<HTMLVideoElement>(null);
   const coverRef = useRef<HTMLVideoElement>(null);
 
   // This page sits outside SiteShell, so it resets the scroll position itself when opened from mid-page.
@@ -133,19 +136,21 @@ function LinkBioSamplePage() {
     return () => window.clearTimeout(noteTimer.current);
   }, []);
 
-  // The promo loop plays only while it is on screen, and never for visitors who prefer reduced motion.
+  // Both clips play only while on screen, and never for visitors who prefer reduced motion.
   useEffect(() => {
-    const video = coverRef.current;
-    if (!video) return;
+    const videos = [bannerRef.current, coverRef.current].filter((video) => video !== null);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.pause();
+      for (const video of videos) video.pause();
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void video.play().catch(() => {});
-      else video.pause();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) void video.play().catch(() => {});
+        else video.pause();
+      }
     });
-    observer.observe(video);
+    for (const video of videos) observer.observe(video);
     return () => observer.disconnect();
   }, []);
 
@@ -204,9 +209,23 @@ function LinkBioSamplePage() {
           className="creator-bean-pattern overflow-hidden rounded-[2rem] bg-latte-soft shadow-xl"
           style={{ "--bean-opacity": 0.09 } as CSSProperties}
         >
-          <div className="relative h-40 bg-ink">
-            <img src={photoCover} alt="" fetchPriority="high" width={1000} height={667} className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-linear-to-t from-ink/60 to-transparent" aria-hidden="true" />
+          <div className="relative aspect-video bg-ink">
+            {/* AI-made clip: coffee beans swirl into a Kopi Karsa cup. The poster is the finished cup, which reduced motion keeps. */}
+            <video
+              ref={bannerRef}
+              src={beansToCup}
+              poster={cupPoster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              width={960}
+              height={540}
+              aria-hidden="true"
+              tabIndex={-1}
+              className="h-full w-full object-cover"
+            />
             <button
               type="button"
               onClick={share}
@@ -217,7 +236,7 @@ function LinkBioSamplePage() {
             </button>
           </div>
 
-          <div className="-mt-14 px-5 pb-7">
+          <div className="-mt-10 px-5 pb-7">
             <div className="text-center">
               <div className="relative mx-auto h-28 w-28 overflow-hidden rounded-full border-4 border-latte-soft bg-ink shadow-md">
                 <img src={logoKopiKarsa} alt="" width={320} height={320} className="h-full w-full object-cover" />
