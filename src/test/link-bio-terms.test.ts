@@ -13,6 +13,12 @@ describe("link bio terms", () => {
     expect(LINK_BIO_TERMS.some((term) => term.description.includes("2 kali revisi per bulan"))).toBe(true);
   });
 
+  it("points renewal after the free year to the admin without naming a price", () => {
+    const renewal = LINK_BIO_TERMS.find((term) => /perpanjangan/i.test(term.title));
+    expect(renewal?.description).toContain("tanyakan langsung ke admin");
+    expect(LINK_BIO_TERMS.some((term) => /rp\s?\d/i.test(`${term.title} ${term.description}`))).toBe(false);
+  });
+
   it("states that an own domain costs extra", () => {
     expect(LINK_BIO_TERMS.some((term) => /domain sendiri/i.test(term.title) && /biaya tambahan/i.test(term.title))).toBe(true);
   });

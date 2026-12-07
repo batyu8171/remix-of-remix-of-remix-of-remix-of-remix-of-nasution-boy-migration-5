@@ -1,4 +1,12 @@
-import { BadgePlus, CalendarCheck, Globe, ImagePlus, Palette, type LucideIcon } from "lucide-react";
+import {
+  BadgePlus,
+  CalendarCheck,
+  CalendarClock,
+  Globe,
+  ImagePlus,
+  Palette,
+  type LucideIcon,
+} from "lucide-react";
 
 /** How long the bonus link bio stays free, as set by the owner. */
 export const LINK_BIO_FREE_YEARS = 1;
@@ -12,6 +20,11 @@ export const LINK_BIO_TERMS: readonly { icon: LucideIcon; title: string; descrip
     icon: CalendarCheck,
     title: `Gratis selama ${LINK_BIO_FREE_YEARS} tahun`,
     description: `Selama masa gratis, kamu dapat jatah ${LINK_BIO_REVISIONS_PER_MONTH} kali revisi per bulan untuk mengubah menu, foto, dan isi lain yang ada di fiturnya.`,
+  },
+  {
+    icon: CalendarClock,
+    title: "Perpanjangan setelah 1 tahun",
+    description: "Setelah masa gratis habis, link bio kamu tetap bisa tayang. Biaya perpanjangannya silakan tanyakan langsung ke admin.",
   },
   {
     icon: Globe,
