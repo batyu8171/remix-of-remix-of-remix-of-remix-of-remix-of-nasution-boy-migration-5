@@ -27,10 +27,10 @@ export function PhotoGallery() {
             return (
               <button key={post.code} type="button" aria-label={`Lihat foto: ${post.title}`} onClick={() => { setSelectedCode(post.code); setPhotoIndex(0); }} className="group mb-5 block w-full cursor-pointer break-inside-avoid text-left">
                 <div style={{ aspectRatio: `${cover.width} / ${cover.height}` }} className="relative overflow-hidden rounded-2xl bg-secondary">
-                  <img src={cover.thumb} srcSet={`${cover.thumb} 400w, ${cover.src} ${cover.width}w`} sizes="(min-width: 1024px) 270px, (min-width: 640px) 31vw, 46vw" width={cover.width} height={cover.height} alt={post.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]" />
+                  <img src={cover.thumb} srcSet={`${cover.thumb} 400w, ${cover.src} ${cover.width}w`} sizes="(min-width: 1024px) 270px, (min-width: 640px) 31vw, 46vw" width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]" />
                   {post.photos.length > 1 && <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-background/90 px-2.5 py-1.5 text-xs font-medium text-foreground"><Images className="h-3.5 w-3.5" aria-hidden="true" /> Album foto</span>}
                 </div>
-                <h3 className="mt-3 line-clamp-2 font-sans text-sm font-semibold leading-5">{post.title}</h3>
+                <p className="mt-3 line-clamp-2 font-sans text-sm font-semibold leading-5">{post.title}</p>
               </button>
             );
           })}

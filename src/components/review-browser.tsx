@@ -105,6 +105,7 @@ export function ReviewBrowser() {
         </div>
       </div>
 
+      <h2 className="sr-only">Daftar review</h2>
       <ul
         key={`${activeCategory}-${activeRegion}`}
         aria-label="Daftar review"

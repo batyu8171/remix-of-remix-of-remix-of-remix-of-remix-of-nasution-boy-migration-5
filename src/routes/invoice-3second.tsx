@@ -117,7 +117,7 @@ function InvoicePage() {
                   <p className="text-sm text-ink-foreground/60">Kreator konten • Jawa Barat</p>
                 </div>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-bronze/50 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-bronze">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-bronze/50 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-[oklch(74%_0.075_68)]">
                 <Handshake className="size-3" /> Kolaborasi
               </span>
             </div>

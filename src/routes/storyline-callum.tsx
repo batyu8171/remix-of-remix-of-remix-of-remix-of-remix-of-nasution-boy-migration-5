@@ -66,7 +66,7 @@ function StorylineCallumPage() {
 
       <main className="mx-auto max-w-3xl px-4 pb-16">
         <div className="py-8 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-bronze">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[oklch(74%_0.075_68)]">
             Proposal Konten
           </p>
           <h1 className="mt-3 font-logo text-4xl font-bold leading-tight sm:text-5xl">

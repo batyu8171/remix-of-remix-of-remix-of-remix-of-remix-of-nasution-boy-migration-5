@@ -43,3 +43,4 @@ use the editor.
 - Hero wordmark sheen is CSS-only, a single short sweep with a solid-text baseline for reduced motion, forced colors, and unsupported text clipping; this preserves readability without continuous distraction.
 - Links, buttons, and menu/tab controls share a token-based two-tone `:focus-visible` outline in global CSS, with a system-color fallback in forced-colors mode; keyboard focus stays clear on light surfaces and dark media, including portalled controls.
 - `SiteShell` renders the skip link (`.creator-skip-link`) as the first focusable element on every page, targeting `<main id="konten-utama" tabIndex={-1}>`; keep it in `SiteShell` so new pages inherit it, and keep it clipped rather than `display:none` so screen readers still announce it.
+- Accessibility check: `python3 scripts/a11y-check.py` (dev server running) runs axe-core WCAG A/AA on every page; keep it at zero violations. Light-theme bronze is darkened to meet 4.5:1 on cream.

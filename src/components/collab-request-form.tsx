@@ -162,7 +162,7 @@ export function CollabRequestForm() {
 
       <div className="grid gap-1.5 sm:col-span-2">
         <label className="creator-field-label" htmlFor="collab-kontak">
-          Kontak <span className="font-normal opacity-60">(opsional)</span>
+          Kontak <span className="font-normal opacity-80">(opsional)</span>
         </label>
         <input
           id="collab-kontak"
