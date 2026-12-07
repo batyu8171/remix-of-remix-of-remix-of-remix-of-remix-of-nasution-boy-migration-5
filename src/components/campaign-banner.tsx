@@ -64,3 +64,26 @@ export function CampaignBanner({ className = "" }: { className?: string }) {
     </section>
   );
 }
+
+/** Compact campaign teaser for the top of the home banner, so the programme is the first thing a visitor sees. */
+export function CampaignHeroTeaser({ className = "" }: { className?: string }) {
+  return (
+    <Link
+      to="/campaign"
+      className={`group inline-flex max-w-full items-center gap-3 rounded-2xl border border-bronze-soft/60 bg-ink/70 py-2 pl-2 pr-4 text-left text-ink-foreground shadow-lg backdrop-blur-md transition hover:border-bronze-soft hover:bg-ink/85 ${className}`}
+    >
+      <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-bronze-soft text-ink">
+        <Gift className="h-5 w-5" aria-hidden="true" />
+        <span className="absolute -right-1 -top-1 flex h-3 w-3" aria-hidden="true">
+          <span className="absolute inline-flex h-full w-full rounded-full bg-bronze-soft opacity-75 motion-safe:animate-ping" />
+          <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-ink bg-bronze-soft" />
+        </span>
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[0.6875rem] font-bold uppercase text-bronze-soft"><span className="max-[399px]:hidden">Program baru · </span>{CAMPAIGN.name}</span>
+        <span className="block text-sm font-semibold leading-snug sm:text-base">{CAMPAIGN.bonus.charAt(0).toUpperCase() + CAMPAIGN.bonus.slice(1)}</span>
+      </span>
+      <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" aria-hidden="true" />
+    </Link>
+  );
+}

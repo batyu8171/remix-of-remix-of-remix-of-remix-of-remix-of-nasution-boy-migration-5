@@ -9,7 +9,7 @@ import penginapanIllustration from "@/assets/local/illustration-penginapan.webp"
 import umkmIllustration from "@/assets/local/illustration-umkm.webp";
 import wisataIllustration from "@/assets/local/illustration-wisata.webp";
 import { AboutSection } from "@/components/about-section";
-import { CampaignBanner } from "@/components/campaign-banner";
+import { CampaignBanner, CampaignHeroTeaser } from "@/components/campaign-banner";
 import { ReelCard } from "@/components/review-browser";
 import { ReviewCategoryMarquee } from "@/components/review-category-marquee";
 import { SiteHeader, SiteShell } from "@/components/site-shell";
@@ -128,6 +128,7 @@ function Index() {
           tabIndex={-1}
           className="creator-hero-content mx-auto max-w-6xl px-6 pb-8 pt-8 min-[400px]:pb-16 min-[400px]:pt-14 sm:pb-24 sm:pt-24 lg:px-8"
         >
+          <CampaignHeroTeaser className="mb-4 min-[400px]:mb-6 sm:mb-8" />
           <h1 className="whitespace-nowrap font-logo text-5xl font-bold leading-none min-[400px]:text-6xl sm:text-8xl">
             <span className="creator-wordmark">Nasution Boy</span><span className="text-bronze">.</span>
           </h1>
