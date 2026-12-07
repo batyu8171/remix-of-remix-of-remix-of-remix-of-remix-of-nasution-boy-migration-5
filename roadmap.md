@@ -58,3 +58,4 @@
 - [x] Recolor the site to an elegant black and brown palette (per uploaded reference)
 - [x] Mention the 150+ team members who can help businesses in the Tentang section
 - [x] Split the homepage into app-like pages (Beranda, Review, Galeri, Kerja sama, Kurasi) with a mobile bottom tab bar
+- [x] Pindah halaman selalu mulai dari atas

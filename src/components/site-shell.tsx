@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, Clapperboard, Handshake, Home, Images } from "lucide-react";
 
 import logoNb from "@/assets/local/logo-nb.webp";
@@ -94,6 +94,13 @@ function BottomTabBar() {
 /** Shared page frame: header, reveal animations for the content, footer and the bottom tab bar. */
 export function SiteShell({ children, overlayHeader = false }: { children: ReactNode; overlayHeader?: boolean }) {
   const mainRef = useRef<HTMLElement>(null);
+  const pathname = useLocation({ select: (l) => l.pathname });
+  // Every page change opens at the top; "instant" bypasses the smooth scroll set on <html>.
+  useEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
   useEffect(() => {
     const main = mainRef.current;
     if (!main || !("IntersectionObserver" in window)) return;

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight, Handshake, Megaphone, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import aboutPhoto from "@/assets/local/gallery/DSrxELIjyX3-7.webp";
 import { CAREER_START_YEAR, TEAM_SIZE, yearsOfExperience } from "@/lib/experience";
 
 const EXPERTISE = [
@@ -26,7 +27,21 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
 
   return (
     <section id="tentang" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="about-title">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:px-8 lg:py-16">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14 lg:px-8 lg:py-20">
+        <figure className="creator-reveal relative mx-auto w-full max-w-sm lg:max-w-none">
+          <div className="absolute -inset-3 -rotate-2 rounded-3xl border border-bronze/40" aria-hidden="true" />
+          <img
+            src={aboutPhoto}
+            alt="Nasution Boy duduk di meja penuh hidangan"
+            width={512}
+            height={640}
+            loading="lazy"
+            className="relative aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl"
+          />
+          <figcaption className="absolute -bottom-5 left-5 rounded-full bg-bronze px-4 py-2 text-xs font-semibold text-ink shadow-lg">
+            Content creator · {years} tahun
+          </figcaption>
+        </figure>
         <div>
           <p className="text-xs font-semibold uppercase text-bronze">Tentang saya</p>
           <h2 id="about-title" className="creator-section-heading mt-2 text-2xl leading-tight sm:text-4xl">
@@ -46,9 +61,8 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
               Ngobrol soal usahamu <ArrowUpRight />
             </a>
           </Button>
-        </div>
 
-        <div className="creator-reveal rounded-2xl border border-ink-foreground/15 bg-ink-foreground/5 p-5 sm:p-7">
+        <div className="creator-reveal mt-8 rounded-2xl border border-ink-foreground/15 bg-ink-foreground/5 p-5 sm:p-7">
           <dl className="grid grid-cols-2 gap-4">
             <div>
               <dd className="font-display text-5xl leading-none text-bronze sm:text-6xl">{years}</dd>
@@ -80,6 +94,7 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
               </li>
             ))}
           </ul>
+        </div>
         </div>
       </div>
     </section>
