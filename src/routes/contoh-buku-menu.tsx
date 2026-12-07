@@ -1,19 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Flame, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Flame, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import logoKopiKarsa from "@/assets/local/linkbio/logo-kopi-karsa.webp";
-import photoAmericano from "@/assets/local/linkbio/americano.webp";
-import photoCover from "@/assets/local/linkbio/cover.webp";
-import cupPoster from "@/assets/local/linkbio/cup-poster.webp";
-import photoKentang from "@/assets/local/linkbio/kentang.webp";
-import photoKopi from "@/assets/local/linkbio/kopi.webp";
-import photoRoti from "@/assets/local/linkbio/roti.webp";
-import { LINK_BIO_SAMPLE } from "@/components/link-bio-mock";
+import photoBoat from "@/assets/local/bukumenu/boat.webp";
+import logoSushiNami from "@/assets/local/bukumenu/logo.webp";
+import photoMatcha from "@/assets/local/bukumenu/matcha.webp";
+import photoNigiri from "@/assets/local/bukumenu/nigiri.webp";
+import photoRamen from "@/assets/local/bukumenu/ramen.webp";
+import photoRoll from "@/assets/local/bukumenu/roll.webp";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const TITLE = `Contoh buku menu digital ${LINK_BIO_SAMPLE.name} — Nasution Boy`;
+/** Made-up sample restaurant, so the menu book example differs from the link-bio sample. */
+const SAMPLE_NAME = "Sushi Nami";
+const TITLE = `Contoh buku menu digital ${SAMPLE_NAME} — Nasution Boy`;
 const DESCRIPTION =
   "Contoh buku menu digital bonus campaign Review bareng Tion: menu berfoto bergaya poster yang bisa dibalik per halaman langsung dari HP.";
 
@@ -37,59 +37,55 @@ type MenuPage = { id: string; tab: string; title: string; subtitle: string; dish
 
 const MENU_PAGES: MenuPage[] = [
   {
-    id: "kopi",
-    tab: "Kopi",
-    title: "Kopi andalan",
-    subtitle: "Diseduh dari biji sangrai sendiri",
+    id: "sushi",
+    tab: "Sushi",
+    title: "Sushi favorit",
+    subtitle: "Ikan segar, dibuat saat dipesan",
     dishes: [
-      { name: "Kopi susu Karsa", note: "Gula aren, es", price: "18k", photo: photoKopi, hot: true },
-      { name: "Americano", note: "Panas atau es", price: "15k", photo: photoAmericano },
+      { name: "Salmon nigiri", note: "4 potong", price: "45k", photo: photoNigiri, hot: true },
+      { name: "Dragon roll", note: "Alpukat, tobiko, 8 potong", price: "55k", photo: photoRoll },
     ],
     extras: [
-      { name: "Cappuccino", price: "22k" },
-      { name: "Caffe latte", price: "22k" },
-      { name: "Kopi tubruk", price: "12k" },
-      { name: "V60 manual brew", price: "25k" },
+      { name: "Tuna nigiri", price: "42k" },
+      { name: "California roll", price: "38k" },
+      { name: "Salmon mentai roll", price: "49k" },
+      { name: "Ebi tempura roll", price: "45k" },
     ],
   },
   {
-    id: "camilan",
-    tab: "Camilan",
-    title: "Teman ngopi",
-    subtitle: "Pas buat berdua",
-    dishes: [
-      { name: "Roti bakar cokelat keju", note: "Porsi berdua", price: "22k", photo: photoRoti, hot: true },
-      { name: "Kentang goreng", note: "Sambal bawang", price: "17k", photo: photoKentang },
-    ],
+    id: "ramen",
+    tab: "Ramen",
+    title: "Ramen hangat",
+    subtitle: "Kuah gurih dimasak 12 jam",
+    dishes: [{ name: "Chicken ramen", note: "Telur ajitama, nori, daun bawang", price: "48k", photo: photoRamen, hot: true }],
     extras: [
-      { name: "Pisang goreng madu", price: "15k" },
-      { name: "Cireng rujak", price: "14k" },
-      { name: "Mendoan hangat", price: "14k" },
+      { name: "Spicy miso ramen", price: "50k" },
+      { name: "Chicken katsu don", price: "42k" },
+      { name: "Gyoza ayam (5 pcs)", price: "28k" },
     ],
   },
   {
-    id: "non-kopi",
-    tab: "Non-kopi",
-    title: "Bukan kopi",
-    subtitle: "Segar buat yang tidak ngopi",
-    dishes: [{ name: "Signature cup", note: "Cokelat susu karamel", price: "24k", photo: cupPoster }],
+    id: "minuman",
+    tab: "Minuman",
+    title: "Minuman segar",
+    subtitle: "Teman makan sushi",
+    dishes: [{ name: "Iced matcha latte", note: "Matcha asli, susu segar", price: "28k", photo: photoMatcha }],
     extras: [
-      { name: "Matcha latte", price: "24k" },
-      { name: "Cokelat Karsa", price: "22k" },
-      { name: "Teh tarik", price: "15k" },
-      { name: "Es teh leci", price: "18k" },
-      { name: "Lemon tea", price: "15k" },
+      { name: "Ocha (free refill)", price: "12k" },
+      { name: "Yuzu soda", price: "25k" },
+      { name: "Lychee tea", price: "22k" },
+      { name: "Air mineral", price: "8k" },
     ],
   },
   {
     id: "paket",
     tab: "Paket",
-    title: "Paket berdua",
-    subtitle: "Hemat buat nongkrong",
-    dishes: [{ name: "2 kopi susu + roti bakar", note: "Setiap hari, sepanjang jam buka", price: "50k", photo: photoCover, hot: true }],
+    title: "Sushi boat",
+    subtitle: "Buat rame-rame, 3–4 orang",
+    dishes: [{ name: "Sushi boat Nami", note: "Nigiri, maki, dan sashimi campur", price: "185k", photo: photoBoat, hot: true }],
     extras: [
-      { name: "Paket kerja: americano + kentang", price: "30k" },
-      { name: "Paket keluarga: 4 minuman + 2 camilan", price: "110k" },
+      { name: "Paket berdua: 2 roll + 2 ocha", price: "99k" },
+      { name: "Paket makan siang: ramen + ocha", price: "52k" },
     ],
   },
 ];
@@ -106,7 +102,7 @@ function MenuBookPage() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
-  // The highlighted tab follows whichever page is mostly in view, whether turned by swipe, tab or arrow.
+  // The highlighted tab follows whichever page sits under the sticky tab bar while scrolling down.
   useEffect(() => {
     const book = bookRef.current;
     if (!book) return;
@@ -116,18 +112,17 @@ function MenuBookPage() {
           if (entry.isIntersecting) setCurrent(Number((entry.target as HTMLElement).dataset["page"] ?? 0));
         }
       },
-      { root: book, threshold: 0.6 },
+      { rootMargin: "-35% 0px -60% 0px" },
     );
     book.querySelectorAll("[data-page]").forEach((page) => observer.observe(page));
     return () => observer.disconnect();
   }, []);
 
   const goTo = (index: number) => {
-    const book = bookRef.current;
-    const page = book?.querySelector<HTMLElement>(`[data-page="${index}"]`);
-    if (!book || !page) return;
+    const page = bookRef.current?.querySelector<HTMLElement>(`[data-page="${index}"]`);
+    if (!page) return;
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    book.scrollTo({ left: page.offsetLeft - book.offsetLeft, behavior: smooth ? "smooth" : "instant" });
+    window.scrollTo({ top: page.getBoundingClientRect().top + window.scrollY - 72, behavior: smooth ? "smooth" : "instant" });
     setCurrent(index);
   };
 
@@ -148,20 +143,20 @@ function MenuBookPage() {
       <main id="konten-utama" tabIndex={-1} className="mx-auto w-full max-w-md flex-1 pb-10 pt-6">
         <div className="flex items-center gap-3 px-4">
           <img
-            src={logoKopiKarsa}
-            alt={`Logo ${LINK_BIO_SAMPLE.name}`}
+            src={logoSushiNami}
+            alt={`Logo ${SAMPLE_NAME}`}
             width={320}
             height={320}
             fetchPriority="high"
             className="h-16 w-16 shrink-0 rounded-full border-4 border-menu-paper bg-menu-paper object-cover shadow-lg"
           />
           <div className="min-w-0">
-            <p className="font-logo text-sm font-semibold opacity-90">Halo, selamat datang!</p>
-            <h1 className="font-logo text-4xl font-extrabold leading-none">{LINK_BIO_SAMPLE.name}</h1>
+            <p className="font-logo text-sm font-semibold opacity-90">Irasshaimase, selamat datang!</p>
+            <h1 className="font-logo text-4xl font-extrabold leading-none">{SAMPLE_NAME}</h1>
           </div>
         </div>
 
-        <nav aria-label="Bab menu" className="mt-5 flex gap-2 overflow-x-auto px-4 pb-1">
+        <nav aria-label="Bab menu" className="sticky top-0 z-20 mt-5 flex gap-2 overflow-x-auto bg-menu-blue-deep/90 px-4 py-2.5 shadow-lg backdrop-blur">
           {MENU_PAGES.map((page, i) => (
             <button
               key={page.id}
@@ -180,17 +175,13 @@ function MenuBookPage() {
 
         <div
           ref={bookRef}
-          className="creator-menu-book mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2"
-          aria-label="Halaman buku menu, geser untuk membalik"
-          role="region"
-          tabIndex={0}
-        >
+          className="mt-4 flex flex-col gap-6 px-4">
           {MENU_PAGES.map((page, i) => (
             <section
               key={page.id}
               data-page={i}
               aria-labelledby={`bab-${page.id}`}
-              className="relative w-[88%] shrink-0 snap-start overflow-hidden rounded-[1.75rem] border-4 border-menu-paper bg-menu-blue-deep p-5 shadow-2xl"
+              className="relative scroll-mt-20 overflow-hidden rounded-[1.75rem] border-4 border-menu-paper bg-menu-blue-deep p-5 shadow-2xl"
             >
               <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-menu-red/40 blur-2xl" aria-hidden="true" />
               <p className="relative text-[0.7rem] font-semibold uppercase tracking-wider opacity-80">
@@ -259,39 +250,6 @@ function MenuBookPage() {
               <p className="relative mt-4 text-[0.7rem] opacity-70">Harga belum termasuk pajak · contoh ilustrasi</p>
             </section>
           ))}
-        </div>
-
-        <div className="mt-3 flex items-center justify-between px-4">
-          <Button
-            type="button"
-            size="icon"
-            variant="secondary"
-            className="rounded-full"
-            onClick={() => goTo(Math.max(0, current - 1))}
-            disabled={current === 0}
-            aria-label="Halaman sebelumnya"
-          >
-            <ChevronLeft />
-          </Button>
-          <div className="flex gap-1.5" aria-hidden="true">
-            {MENU_PAGES.map((page, i) => (
-              <span
-                key={page.id}
-                className={cn("h-2 rounded-full bg-menu-paper transition-all", current === i ? "w-6" : "w-2 opacity-50")}
-              />
-            ))}
-          </div>
-          <Button
-            type="button"
-            size="icon"
-            variant="secondary"
-            className="rounded-full"
-            onClick={() => goTo(Math.min(MENU_PAGES.length - 1, current + 1))}
-            disabled={current === MENU_PAGES.length - 1}
-            aria-label="Halaman berikutnya"
-          >
-            <ChevronRight />
-          </Button>
         </div>
 
         <div className="mx-4 mt-8 rounded-[1.75rem] border-4 border-menu-paper bg-menu-red p-5 shadow-2xl">

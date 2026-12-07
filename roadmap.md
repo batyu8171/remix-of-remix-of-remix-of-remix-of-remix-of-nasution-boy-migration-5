@@ -85,3 +85,4 @@
 - [x] Ketentuan link bio: jatah revisi 2 kali per bulan selama masa gratis
 - [x] Ketentuan link bio: perpanjangan setelah 1 tahun tanpa nominal harga, arahkan tanya admin
 - [x] Jaga web tetap cepat (video banner ringan di HP, gambar kategori dimuat saat perlu)
+- [x] Buku menu digital: contoh brand sushi (Sushi Nami), halaman tersusun ke bawah
