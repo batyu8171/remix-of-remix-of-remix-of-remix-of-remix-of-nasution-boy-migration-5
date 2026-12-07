@@ -62,4 +62,6 @@
 - [x] Perbagus menu tombol di bawah layar HP biar bagus dan menarik
 - [x] Tulisan "Nasution Boy" di banner utama diberi animasi warna yang keren
 - [x] Tambahkan tautan lompat ke konten utama yang terlihat saat mendapat fokus keyboard
-- [ ] Rapikan dan presisikan seluruh halaman pada tablet serta semua ukuran layar
+- [x] Rapikan dan presisikan seluruh halaman pada tablet serta semua ukuran layar
+- [x] Tanam semua konten (gambar, video, teks) di dalam web agar tidak hilang saat diremix
+- [x] Tata ulang "Tentang saya" di tablet (foto + teks sejajar, kartu angka penuh di bawah)

@@ -27,8 +27,8 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
 
   return (
     <section id="tentang" className="scroll-mt-6 bg-ink text-ink-foreground" aria-labelledby="about-title">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:px-8 lg:py-20">
-        <figure className="creator-reveal relative mx-auto w-full max-w-sm md:max-w-none">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-x-8 md:gap-y-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-x-14 lg:gap-y-8 lg:px-8 lg:py-20">
+        <figure className="creator-reveal relative mx-auto w-full max-w-sm md:max-w-none lg:row-span-2">
           <div className="absolute -inset-3 -rotate-2 rounded-3xl border border-bronze/40" aria-hidden="true" />
           <img
             src={aboutPhoto}
@@ -61,8 +61,10 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
               Ngobrol soal usahamu <ArrowUpRight />
             </a>
           </Button>
+        </div>
 
-        <div className="creator-reveal mt-8 rounded-2xl border border-ink-foreground/15 bg-ink-foreground/5 p-5 sm:p-7">
+        {/* Tablet: full-width card under photo + text; desktop: second row of the text column. */}
+        <div className="creator-reveal rounded-2xl md:col-span-2 lg:col-span-1 lg:col-start-2 border border-ink-foreground/15 bg-ink-foreground/5 p-5 sm:p-7">
           <dl className="grid grid-cols-2 gap-4">
             <div>
               <dd className="font-display text-5xl leading-none text-bronze sm:text-6xl">{years}</dd>
@@ -79,12 +81,12 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
               </dt>
             </div>
           </dl>
-          <ul className="mt-6 divide-y divide-ink-foreground/15 border-t border-ink-foreground/15">
+          <ul className="mt-6 divide-y divide-ink-foreground/15 border-t border-ink-foreground/15 md:max-lg:grid md:max-lg:grid-cols-3 md:max-lg:gap-6 md:max-lg:divide-y-0 md:max-lg:pt-6">
             {EXPERTISE.map((item, i) => (
               <li
                 key={item.title}
                 style={{ "--creator-delay": `${i * 80}ms` } as CSSProperties}
-                className="creator-reveal creator-expertise-item flex items-start gap-4 py-4 last:pb-0"
+                className="creator-reveal creator-expertise-item flex items-start gap-4 py-4 last:pb-0 md:max-lg:flex-col md:max-lg:gap-3 md:max-lg:py-0"
               >
                 <span
                   className="creator-expertise-icon grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-bronze to-bronze/60 text-ink shadow-lg shadow-bronze/20"
@@ -99,7 +101,6 @@ export function AboutSection({ contactUrl }: { contactUrl: string }) {
               </li>
             ))}
           </ul>
-        </div>
         </div>
       </div>
     </section>

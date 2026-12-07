@@ -67,7 +67,7 @@ export function ReviewBrowser() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 md:flex-col md:items-stretch md:gap-3">
+      <div className="flex flex-wrap items-start gap-2">
         <select
           aria-label="Saring review berdasarkan kategori"
           value={activeCategory}

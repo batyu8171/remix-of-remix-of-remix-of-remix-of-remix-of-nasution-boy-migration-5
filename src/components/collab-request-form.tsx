@@ -160,7 +160,7 @@ export function CollabRequestForm() {
         )}
       </div>
 
-      <div className="grid gap-1.5 sm:col-span-2">
+      <div className="grid gap-1.5">
         <label className="creator-field-label" htmlFor="collab-kontak">
           Kontak <span className="font-normal opacity-80">(opsional)</span>
         </label>

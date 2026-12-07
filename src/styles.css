@@ -520,7 +520,33 @@
   }
 }
 
-/* Mobile/tablet swipe slider; becomes a grid at lg via utility classes */
+/* Tablet gets its own banner proportions: wider text column, name on one line, buttons side by side. */
+@media (768px <= width < 1024px) {
+  .creator-hero-content > p,
+  .creator-hero-content > div {
+    max-width: 64%;
+  }
+
+  .creator-hero-content h1 {
+    max-width: none;
+  }
+
+  .creator-hero-content > div {
+    flex-wrap: nowrap;
+  }
+
+  .creator-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--ink) 96%, transparent) 0%,
+      color-mix(in oklab, var(--ink) 88%, transparent) 48%,
+      color-mix(in oklab, var(--ink) 45%, transparent) 72%,
+      transparent 92%
+    );
+  }
+}
+
+/* Phone swipe slider; becomes a grid from tablet up (column counts via utility classes) */
 .creator-slider {
   display: flex;
   gap: 1rem;
@@ -535,7 +561,7 @@
 }
 .creator-slider::-webkit-scrollbar { display: none; }
 .creator-slide { flex-shrink: 0; scroll-snap-align: start; }
-@media (min-width: 64rem) {
+@media (min-width: 48rem) {
   .creator-slider:not(.creator-review-slider) { display: grid; overflow: visible; margin-inline: 0; padding-inline: 0; padding-bottom: 0; }
 }
 
